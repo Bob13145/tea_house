@@ -1,0 +1,3404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花東茶韻 HUALIEN TEA HOUSE｜花蓮產地直送蜜香茶行</title>
+  <style>
+    :root {
+      --bg: #F8F6F1;
+      --surface: #FFFFFF;
+      --surface-warm: #F2EFE7;
+      --obsidian: #151716;
+      --obsidian-soft: #212523;
+      --border: #E8E3D9;
+      --border-strong: #D3CBB9;
+      --text: #1F2421;
+      --text-muted: #626964;
+      --text-light: #939994;
+      --brand: #274C3E;
+      --brand-hover: #336351;
+      --brand-tint: #E8F0EC;
+      --amber: #B86B2B;
+      --amber-hover: #9C571E;
+      --amber-tint: #FDF3E7;
+      --gold: #C89B54;
+      --gold-soft: #E5CFA3;
+      --danger: #B94832;
+      --danger-tint: #FCEEEB;
+      --shadow-sm: 0 2px 10px rgba(21, 23, 22, 0.04);
+      --shadow-md: 0 10px 30px rgba(21, 23, 22, 0.08);
+      --shadow-lg: 0 18px 44px rgba(21, 23, 22, 0.14);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "STSong", Georgia, serif;
+      --font-sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== 玄黑精品導覽列 ==================== */
+    .top-announcement {
+      background: #0D0E0D;
+      color: var(--gold-soft);
+      text-align: center;
+      font-size: 0.77rem;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-bottom: 1px solid rgba(200, 155, 84, 0.18);
+    }
+    .navbar-wrap {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.16);
+    }
+    .navbar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 155, 84, 0.45);
+      background: rgba(200, 155, 84, 0.08);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name-zh {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .brand-name-en {
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.72);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 23px 15px;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .nav-tab:hover { color: #FFFFFF; }
+    .nav-tab.active {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: 0;
+      height: 2.5px;
+      background: var(--gold);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .bag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(200, 155, 84, 0.14);
+      border: 1px solid rgba(200, 155, 84, 0.36);
+      color: var(--gold-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .bag-pill:hover { background: rgba(200, 155, 84, 0.24); }
+
+    /* ==================== 主內容與分頁 ==================== */
+    main { flex: 1; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: pageFade 0.24s ease; }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 28px 54px;
+    }
+
+    /* ==================== 通用元件 ==================== */
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-warm); border-color: var(--text-muted); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-brand { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+    .btn-brand:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #FFFFFF; }
+    .btn-amber:hover:not(:disabled) { background: var(--amber-hover); border-color: var(--amber-hover); }
+    .btn-dark { background: var(--obsidian); border-color: var(--obsidian); color: var(--gold-soft); }
+    .btn-dark:hover:not(:disabled) { background: #262B28; }
+    .btn-outline-gold { background: transparent; border: 1px solid var(--gold); color: var(--gold-soft); }
+    .btn-outline-gold:hover { background: rgba(200,155,84,0.16); color: #FFFFFF; }
+    .btn-danger-soft { background: var(--danger-tint); border-color: #E8BCB3; color: var(--danger); }
+    .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
+
+    .input, .select, .textarea {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(39, 76, 62, 0.1);
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 22px;
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+    .section-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: var(--brand-tint);
+      color: var(--brand);
+    }
+    .badge.amber { background: var(--amber-tint); color: #964F17; }
+    .badge.danger { background: var(--danger-tint); color: var(--danger); }
+    .badge.dark { background: var(--obsidian); color: var(--gold-soft); }
+
+    /* 空態引導卡 */
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 46px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .empty-state p { font-size: 0.86rem; max-width: 440px; }
+
+    /* ==================== 頁面 1：線上茶行 Hero ==================== */
+    .hero-banner {
+      background: radial-gradient(circle at 78% 40%, #2C4A3E 0%, #17231E 54%, #111312 100%);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(200,155,84,0.22);
+    }
+    .hero-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 42px 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      border: 1px solid rgba(200,155,84,0.42);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.95rem;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+
+    .value-strip { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .value-strip-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .value-item { display: flex; align-items: center; gap: 10px; font-size: 0.83rem; color: var(--text-muted); }
+    .value-item strong { color: var(--text); display: block; font-size: 0.86rem; }
+
+    /* 篩選與探索列 */
+    .shop-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .region-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .filter-pill:hover { border-color: var(--brand); color: var(--brand); }
+    .filter-pill.active { background: var(--obsidian); border-color: var(--obsidian); color: var(--gold-soft); }
+
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 全寬四欄商品櫥窗 */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .product-visual {
+      background: linear-gradient(180deg, #F4F1EA 0%, #FAF8F4 100%);
+      padding: 18px 16px 12px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .product-score-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(21, 23, 22, 0.84);
+      color: var(--gold-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .product-origin-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.94);
+      color: var(--brand);
+      border: 1px solid var(--border);
+    }
+    .product-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 5px; }
+    .product-title { font-family: var(--font-serif); font-size: 1.04rem; font-weight: 700; color: var(--text); }
+    .product-submeta { font-size: 0.75rem; color: var(--brand); font-weight: 600; }
+    .product-meta { font-size: 0.77rem; color: var(--text-muted); }
+    .product-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .product-price { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--amber); }
+
+    /* 右側滑出式購物車抽屜 */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 23, 22, 0.52);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      backdrop-filter: blur(2px);
+    }
+    .cart-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -12px 0 36px rgba(21, 23, 22, 0.22);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .checkout-head {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .checkout-head h3 { font-family: var(--font-serif); font-size: 1.08rem; letter-spacing: 0.08em; }
+    .checkout-body {
+      padding: 18px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .checkout-body > * { flex-shrink: 0; }
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .cart-items-list.is-empty {
+      max-height: none;
+      overflow-y: visible;
+      padding-right: 0;
+    }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .qty-stepper button {
+      width: 24px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .qty-stepper button:hover:not(:disabled) { background: var(--surface-warm); }
+    .qty-stepper span { min-width: 26px; text-align: center; font-size: 0.84rem; font-weight: 700; }
+
+    .promo-list { display: grid; gap: 6px; }
+    .promo-opt {
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      transition: all 0.16s;
+    }
+    .promo-opt:hover:not(:disabled) { border-color: var(--amber); }
+    .promo-opt:disabled { opacity: 0.5; cursor: not-allowed; background: #F5F4F0; }
+    .promo-opt.active { background: var(--amber-tint); border-color: var(--amber); color: #824011; font-weight: 700; }
+
+    .shipping-opts { display: grid; gap: 6px; }
+    .ship-opt {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ship-opt.active { border-color: var(--brand); background: var(--brand-tint); color: var(--brand); }
+    .ship-opt.active.rush { border-color: var(--danger); background: var(--danger-tint); color: var(--danger); }
+
+    .price-breakdown {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 11px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.83rem;
+    }
+    .price-row { display: flex; justify-content: space-between; color: var(--text-muted); }
+    .price-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font-size: 0.96rem; font-weight: 700; }
+    .price-total strong { font-family: var(--font-serif); font-size: 1.46rem; color: var(--amber); }
+
+    /* ==================== 頁面 2：好茶排行 ==================== */
+    .rank-hero {
+      background: linear-gradient(125deg, #274C3E 0%, #193027 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .podium-card {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .podium-card.rank-1 { border: 2px solid var(--gold); background: linear-gradient(180deg, #FFF9EC 0%, #FFFFFF 100%); }
+
+    /* ==================== 頁面 3：茶品管理後台 ==================== */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      margin-bottom: 22px;
+      align-items: start;
+    }
+    .admin-form-card.editing {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(184, 107, 43, 0.22);
+    }
+    .admin-edit-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      background: var(--amber-tint);
+      border: 1px solid rgba(184, 107, 43, 0.35);
+      border-radius: var(--radius-sm);
+      color: #824011;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .inline-variety-box {
+      background: #FCFBF8;
+      border: 1px dashed var(--brand-soft);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .field.full { grid-column: 1 / -1; }
+    .variety-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FCFBF8;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .variety-chip:hover {
+      border-color: var(--brand);
+      background: var(--brand-tint);
+    }
+
+    /* ==================== 頁面 4 & 5：出貨調度 & 營運報表 ==================== */
+    .dispatch-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-label { font-size: 0.77rem; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-family: var(--font-serif); font-size: 1.44rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .order-stack { display: flex; flex-direction: column; gap: 9px; max-height: 350px; overflow-y: auto; padding-right: 4px; }
+    .dispatch-order-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      background: #FCFBF8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .dispatch-order-card.rush { border-left-color: var(--danger); background: #FFF9F7; }
+    .dispatch-order-card.next-up { box-shadow: 0 0 0 2px rgba(200, 155, 84, 0.45); background: #FFFFFF; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-warm); color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+    tr:hover td { background: rgba(242, 239, 231, 0.45); }
+
+    footer {
+      background: var(--obsidian);
+      color: rgba(255,255,255,0.72);
+      padding: 32px 28px;
+      border-top: 1px solid rgba(200,155,84,0.22);
+      margin-top: auto;
+    }
+    .footer-inner { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; font-size: 0.82rem; }
+    .footer-title { font-family: var(--font-serif); color: var(--gold-soft); font-size: 1rem; margin-bottom: 8px; letter-spacing: 0.08em; }
+
+    .toast-host { position: fixed; right: 24px; bottom: 24px; z-index: 95; display: flex; flex-direction: column; gap: 8px; max-width: 390px; }
+    .toast {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: pageFade 0.2s ease;
+    }
+    .toast-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    @media (max-width: 1120px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dispatch-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .form-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 30px 18px; }
+      .hero-title { font-size: 1.8rem; }
+      .value-strip-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-grid, .podium-grid, .two-col, .footer-inner, .form-grid { grid-template-columns: 1fr; }
+      .navbar { padding: 0 14px; }
+      .container { padding: 20px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-announcement">
+    2026 花蓮縱谷春採季｜小綠葉蟬天然著涎蜜香紅茶・產地封罐防偽・全館冷鏈保鮮配送
+  </div>
+
+  <header class="navbar-wrap">
+    <div class="navbar">
+      <div class="brand-logo" id="brandHomeBtn">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 4C11 4 5 9.5 5 17C5 18.2 5.2 19.3 5.5 20.3C13 19.8 19 13.8 19 4Z" stroke="#C89B54" stroke-width="1.8" fill="rgba(200,155,84,0.22)"/>
+            <path d="M5.5 20C9 15.5 12.5 12 16.5 8.5" stroke="#E5CFA3" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name-zh">花東茶韻</div>
+          <div class="brand-name-en">HUALIEN TEA HOUSE</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="主導覽選單">
+        <button class="nav-tab active" data-tab="tab-shop">線上茶行</button>
+        <button class="nav-tab" data-tab="tab-rank">好茶排行</button>
+        <button class="nav-tab" data-tab="tab-admin">茶品管理</button>
+        <button class="nav-tab" data-tab="tab-dispatch">出貨調度</button>
+        <button class="nav-tab" data-tab="tab-report">營運報表</button>
+      </nav>
+
+      <div class="nav-right">
+        <button class="bag-pill" id="navBagPill" title="前往結帳櫃台">
+          <span>🛍 購物車</span>
+          <strong id="navBagSummary" class="num">0 件｜NT$ 0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 頁面 1：線上茶行 ==================== -->
+    <section id="tab-shop" class="tab-panel active">
+      <div class="hero-banner">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.14;pointer-events:none;" viewBox="0 0 1200 360" preserveAspectRatio="none">
+          <path d="M0 320 Q 260 200 540 270 T 1200 220 L 1200 360 L 0 360 Z" fill="#C89B54"/>
+          <path d="M0 350 Q 340 250 720 300 T 1200 265 L 1200 360 L 0 360 Z" fill="#274C3E"/>
+        </svg>
+        <div class="hero-inner">
+          <div>
+            <span class="hero-eyebrow">2026 SPRING HARVEST・HUALIEN</span>
+            <h1 class="hero-title">花蓮縱谷春採限定<br/>小綠葉蟬著涎蜜香茶行</h1>
+            <p class="hero-desc">
+              嚴選瑞穗舞鶴、玉里赤科山、富里六十石山與光復友善耕作茶園。從新品種培育、茶廠封罐上架到多件禮盒優惠選購，打造最純粹的花蓮茶業產銷體驗。
+            </p>
+            <div class="hero-actions">
+              <a href="#shopShowcase" class="btn btn-amber" style="text-decoration:none;padding:11px 22px;">瀏覽線上茶行</a>
+              <button class="btn btn-outline-gold" id="heroGoAdminBtn" style="padding:11px 20px;">前往上架茶品與品種</button>
+            </div>
+          </div>
+          <div class="hero-visual" id="heroCanHost"></div>
+        </div>
+      </div>
+
+      <div class="value-strip">
+        <div class="value-strip-inner">
+          <div class="value-item"><span>🏷️</span><div><strong>產地封罐防偽</strong>花蓮原葉單一產區封裝溯源</div></div>
+          <div class="value-item"><span>🍃</span><div><strong>天然著涎蜜香</strong>無農藥友善耕作，果蜜香甘醇</div></div>
+          <div class="value-item"><span>❄️</span><div><strong>滿額免運與冷鏈</strong>常溫／低溫／急件三級配送選擇</div></div>
+          <div class="value-item"><span>🎁</span><div><strong>多品項組合結帳</strong>支援混搭茶款、庫存同步扣減</div></div>
+        </div>
+      </div>
+
+      <div class="container" id="shopShowcase">
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title">典藏茶品櫥窗</h2>
+            <p class="section-sub">依產區、品種、預算或價位挑選花蓮好茶，目前共 <strong id="shopCountLabel">0</strong> 款茶品在售</p>
+          </div>
+          <button class="btn btn-sm btn-brand" id="shopGoAdminShortcut">＋ 管理茶品與新品種</button>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="toolbar-row">
+            <div class="region-pills" id="shopRegionPills">
+              <button class="filter-pill active" data-region="ALL">全部茶區</button>
+              <button class="filter-pill" data-region="舞鶴">瑞穗舞鶴</button>
+              <button class="filter-pill" data-region="赤科山">玉里赤科山</button>
+              <button class="filter-pill" data-region="六十石山">富里六十石山</button>
+              <button class="filter-pill" data-region="光復">光復產區</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="shopVarietyFilter" class="select" title="依茶葉品種篩選">
+                <option value="ALL">全部品種</option>
+              </select>
+              <select id="shopSortSelect" class="select" title="商品排序方式">
+                <option value="priceAsc">排序：價格低到高</option>
+                <option value="priceDesc">排序：價格高到低</option>
+                <option value="scoreDesc">排序：評分高到低</option>
+              </select>
+              <button class="btn btn-sm" id="shopBtnClearFilters">清除篩選</button>
+            </div>
+          </div>
+
+          <div class="toolbar-filters">
+            <span style="font-size:0.83rem;font-weight:600;color:var(--text-muted);">預算範圍 NT$</span>
+            <input id="shopRangeMin" class="input num" type="number" min="0" placeholder="最低" style="width:90px;" />
+            <span>～</span>
+            <input id="shopRangeMax" class="input num" type="number" min="0" placeholder="最高" style="width:90px;" />
+
+            <span style="width:1px;height:22px;background:var(--border);margin:0 4px;"></span>
+
+            <span style="font-size:0.83rem;font-weight:600;color:var(--text-muted);">關鍵字找茶：</span>
+            <input id="shopSearchInput" class="input" type="text" placeholder="茶名、品種、風味或售價..." style="width:210px;" />
+            <span id="shopFilterHint" style="font-size:0.8rem;color:var(--amber);font-weight:600;"></span>
+          </div>
+        </div>
+
+        <div class="product-grid" id="shopProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 2：好茶排行（一般消費自選篩選排名） ==================== -->
+    <section id="tab-rank" class="tab-panel">
+      <div class="container">
+        <div class="rank-hero">
+          <div style="font-size:0.75rem;letter-spacing:0.2em;color:var(--gold-soft);margin-bottom:4px;">TEA CURATION &amp; RANKING</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.68rem;font-weight:700;">消費者好茶自選排行榜</h2>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.84);margin-top:4px;">
+            自由勾選您偏好的花蓮產區、茶葉品種與預算上限，依評分、人氣熱銷、價格或高海拔即時產生專屬排名，一鍵加入購物車。
+          </p>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="toolbar-row">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <strong style="font-size:0.84rem;color:var(--text-muted);">挑選產區：</strong>
+              <div class="region-pills" id="rankRegionToggles">
+                <button class="filter-pill active" data-region="舞鶴">✓ 舞鶴</button>
+                <button class="filter-pill active" data-region="赤科山">✓ 赤科山</button>
+                <button class="filter-pill active" data-region="六十石山">✓ 六十石山</button>
+                <button class="filter-pill active" data-region="光復">✓ 光復</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <label style="font-size:0.83rem;font-weight:600;color:var(--text-muted);">
+                品種：
+                <select id="rankVarietySelect" class="select">
+                  <option value="ALL">全部品種</option>
+                </select>
+              </label>
+              <label style="font-size:0.83rem;font-weight:600;color:var(--text-muted);">
+                預算上限 NT$：
+                <input id="rankMaxPrice" class="input num" type="number" min="0" placeholder="不限" style="width:96px;" />
+              </label>
+              <label style="font-size:0.83rem;font-weight:600;color:var(--text-muted);">
+                排名依據：
+                <select id="rankCriterion" class="select">
+                  <option value="score">⭐ 蜜香評分最高</option>
+                  <option value="sold">🔥 人氣熱銷排行</option>
+                  <option value="priceAsc">💰 價格親民優先</option>
+                  <option value="priceDesc">🎁 尊榮送禮優先</option>
+                  <option value="altitude">⛰️ 高海拔茶區優先</option>
+                </select>
+              </label>
+              <button class="btn btn-brand" id="rankBtnApply">更新好茶排名</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="rankContentHost"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 3：茶品管理後台（新增新品種 + 上下架） ==================== -->
+    <section id="tab-admin" class="tab-panel">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title">茶廠商品與新品種管理後台</h2>
+            <p class="section-sub">整合新品種建檔、茶品上架與內容編輯於單一操作面板，即時同步至線上茶行與排行</p>
+          </div>
+        </div>
+
+        <!-- 合併單張寬版表單卡：品種建立 + 茶品上架 / 編輯 -->
+        <div class="card admin-form-card" id="adminUnifiedFormCard" style="margin-bottom:22px;">
+          <div class="section-heading" style="margin-bottom:12px;">
+            <div>
+              <h3 id="adminFormTitle" style="font-family:var(--font-serif);font-size:1.15rem;">📦 上架茶品與品種設定</h3>
+              <p id="adminFormSub" style="font-size:0.79rem;color:var(--text-muted);">可直接選取既有品種或現場建立新品種，上架後立即同步至線上茶行與排行</p>
+            </div>
+          </div>
+
+          <div id="adminEditBanner" class="admin-edit-banner" style="display:none;">
+            <span id="adminEditBannerText">正在編輯茶品</span>
+            <button type="button" class="btn btn-sm" id="btnCancelEditTop">取消編輯</button>
+          </div>
+
+          <div class="form-grid-3" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="prodNewName">茶品名稱</label>
+              <input id="prodNewName" class="input" type="text" placeholder="例：舞鶴老欉紫芽蜜香紅" />
+            </div>
+            <div class="field">
+              <label for="prodNewRegion">所屬花蓮產區</label>
+              <select id="prodNewRegion" class="select">
+                <option value="舞鶴">舞鶴</option>
+                <option value="赤科山">赤科山</option>
+                <option value="六十石山">六十石山</option>
+                <option value="光復">光復</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prodNewVariety">茶葉品種</label>
+              <select id="prodNewVariety" class="select"></select>
+            </div>
+
+            <!-- 選擇「＋ 新增自訂品種...」時內嵌展開 -->
+            <div id="inlineVarietyBox" class="inline-variety-box field full" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.84rem;color:var(--brand);">🌱 現場建立新茶葉品種</strong>
+                <span style="font-size:0.76rem;color:var(--text-muted);">可直接點右側「僅先建立品種」，或連同茶品一併送出</span>
+              </div>
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="varNewName">新品種名稱</label>
+                  <input id="varNewName" class="input" type="text" placeholder="例：紫芽山茶 / 紅玉特選" />
+                </div>
+                <div class="field">
+                  <label for="varNewColor">代表茶湯色標</label>
+                  <input id="varNewColor" class="input" type="color" value="#7A3E48" style="height:36px;padding:3px 6px;cursor:pointer;" />
+                </div>
+                <div class="field">
+                  <label for="varNewNote">品種香氣風味特色</label>
+                  <input id="varNewNote" class="input" type="text" placeholder="例：野莓果香與木質甘韻" />
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" class="btn btn-sm btn-brand" id="btnAddVariety">僅先建立品種</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prodNewPrice">銷售單價（NT$）</label>
+              <input id="prodNewPrice" class="input num" type="number" min="50" step="10" value="1280" />
+            </div>
+            <div class="field">
+              <label for="prodNewStock">庫存數量（罐）</label>
+              <input id="prodNewStock" class="input num" type="number" min="0" max="999" value="25" />
+            </div>
+            <div class="field">
+              <label for="prodNewScore">蜜香評分（50–100）</label>
+              <input id="prodNewScore" class="input num" type="number" min="50" max="100" value="94" />
+            </div>
+            <div class="field">
+              <label for="prodNewAltitude">茶園海拔（公尺）</label>
+              <input id="prodNewAltitude" class="input num" type="number" min="50" max="2500" value="450" />
+            </div>
+            <div class="field">
+              <label for="prodNewSpec">包裝規格</label>
+              <input id="prodNewSpec" class="input" type="text" value="150g 藏香鐵罐" />
+            </div>
+            <div class="field full">
+              <label for="prodNewDesc">商品風味簡介</label>
+              <input id="prodNewDesc" class="input" type="text" placeholder="例：小綠葉蟬天然著涎，入口琥珀蜜糖香回甘生津" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button type="button" class="btn btn-amber" id="btnAddProduct" style="flex:1;padding:10px;">＋ 確認上架至線上茶行</button>
+            <button type="button" class="btn" id="btnCancelEdit" style="display:none;padding:10px 18px;">取消編輯</button>
+          </div>
+
+          <div style="border-top: 1px dashed var(--border); padding-top: 14px; margin-top: 16px;">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;">目前已登錄茶葉品種（<span id="varCountSpan">6</span> 種・點擊可快速套用）</div>
+            <div id="varietyListHost" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- 已上架商品庫存管理表 -->
+        <div class="card">
+          <div class="section-heading" style="margin-bottom:12px;">
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:1.15rem;">在售茶品庫存與價格明細</h3>
+              <p class="section-sub">依售價由低到高排列，可隨時編輯茶品資訊、補貨或下架</p>
+            </div>
+            <span class="badge" id="adminProdCountBadge">0 款在售</span>
+          </div>
+          <div id="adminProductTableHost"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 4：茶廠出貨調度 ==================== -->
+    <section id="tab-dispatch" class="tab-panel">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title">茶廠焙製與冷鏈出貨調度中心</h2>
+            <p class="section-sub">自由切換「依下單先後順序」或「智慧鮮度優先」安排茶廠包裝與出貨順序</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-brand" id="dispBtnOne">▶ 安排下一筆出貨</button>
+            <button class="btn btn-amber" id="dispBtnAll">⏩ 完成目前全數出貨</button>
+          </div>
+        </div>
+
+        <div class="dispatch-summary-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">待出貨訂單總數</div>
+            <div class="kpi-val num" id="dispPendingVal">0 筆</div>
+            <div class="kpi-sub" id="dispPendingSub">目前無待處理訂單</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">當日急件冷鏈待出</div>
+            <div class="kpi-val num" id="dispRushPendingVal">0 筆</div>
+            <div class="kpi-sub">優先安排鮮採冷鏈車次</div>
+          </div>
+          <div class="kpi-card gold">
+            <div class="kpi-label">累計已完成出貨</div>
+            <div class="kpi-val num" id="dispDoneVal">0 筆</div>
+            <div class="kpi-sub">出貨後自動登錄營運帳本</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">目前排程模式</div>
+            <div class="kpi-val" id="dispModeVal" style="font-size:1.12rem;color:var(--brand);">依下單先後順序</div>
+            <div class="kpi-sub">可於下方選單隨時切換</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div class="section-heading" style="margin-bottom:14px;">
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:1.14rem;" id="dispBoardTitle">待出貨訂單排程看板</h3>
+              <div style="font-size:0.8rem;color:var(--text-muted);" id="dispBoardSub">依下單先後順序排列</div>
+            </div>
+            <div class="region-pills" id="dispModePills" aria-label="排程模式選擇">
+              <button type="button" class="filter-pill active" data-dispmode="fifo">📦 依下單先後順序</button>
+              <button type="button" class="filter-pill" data-dispmode="smart">⚡ 智慧鮮度優先</button>
+            </div>
+          </div>
+          <div class="order-stack" id="dispOrderListHost"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 5：營運報表與歷史帳本 ==================== -->
+    <section id="tab-report" class="tab-panel">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title">品牌營運報表與歷史帳本</h2>
+            <p class="section-sub">完整彙總花蓮四大茶區銷售實績與出貨效率分析，支援多條件篩選及報表匯出</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-brand" id="repBtnExportCSV">📥 匯出交易 CSV（Excel 不亂碼）</button>
+            <button class="btn btn-dark" id="repBtnExportJSON">📥 匯出完整 JSON 報表</button>
+          </div>
+        </div>
+
+        <div class="dispatch-summary-grid" style="margin-bottom:20px;">
+          <div class="kpi-card">
+            <div class="kpi-label">線上在售茶款</div>
+            <div class="kpi-val num" id="repKpiProducts">0 款</div>
+            <div class="kpi-sub" id="repKpiRange">尚未上架茶品</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">累計營業額</div>
+            <div class="kpi-val num" id="repKpiRevenue">NT$ 0</div>
+            <div class="kpi-sub" id="repKpiSalesCnt">共 0 筆交易出貨紀錄</div>
+          </div>
+          <div class="kpi-card gold">
+            <div class="kpi-label">待處理訂單數</div>
+            <div class="kpi-val num" id="repKpiPending">0 筆</div>
+            <div class="kpi-sub">茶廠排程即時同步</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">目前最高評分好茶</div>
+            <div class="kpi-val" id="repKpiChamp" style="font-size:1.08rem;">尚未上架</div>
+            <div class="kpi-sub" id="repKpiChampSub">請至茶品管理新增</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom:22px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-family:var(--font-serif);font-size:1.08rem;">花蓮四大茶區銷售額占比</h3>
+              <span class="badge" id="repDonutTotalPill">NT$ 0</span>
+            </div>
+            <div id="repDonutHost" style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;min-height:230px;"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-family:var(--font-serif);font-size:1.08rem;">各配送方式出貨筆數與營收</h3>
+              <span class="badge amber" id="repBarSavingsPill">尚無出貨資料</span>
+            </div>
+            <div id="repBarHost" style="min-height:230px;"></div>
+          </div>
+        </div>
+
+        <div class="shop-toolbar" style="margin-bottom:18px;">
+          <div class="toolbar-row">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <strong style="font-size:0.86rem;">帳本條件篩選：</strong>
+              <select id="histFilterRegion" class="select">
+                <option value="ALL">全部茶區</option>
+                <option value="舞鶴">舞鶴</option>
+                <option value="赤科山">赤科山</option>
+                <option value="六十石山">六十石山</option>
+                <option value="光復">光復</option>
+              </select>
+              <select id="histFilterType" class="select">
+                <option value="ALL">全部配送類型</option>
+                <option value="rush">⚡ 當日急件冷鏈</option>
+                <option value="cold">❄️ 低溫保鮮宅配</option>
+                <option value="standard">📦 標準常溫宅配</option>
+              </select>
+              <input id="histFilterKeyword" class="input" type="text" placeholder="搜尋茶品或單號..." style="width:200px;" />
+            </div>
+            <span id="histCountPill" class="badge">顯示 0 筆</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="font-family:var(--font-serif);font-size:1.12rem;">交易出貨明細帳本</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>成交時間</th>
+                  <th>訂單編號</th>
+                  <th>購買茶品明細</th>
+                  <th>主產區</th>
+                  <th>總罐數</th>
+                  <th>成交總價</th>
+                  <th>排程模式</th>
+                  <th>配送方式</th>
+                </tr>
+              </thead>
+              <tbody id="histSalesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">花東茶韻 HUALIEN TEA HOUSE</div>
+        <p>致力於呈現台灣花蓮縱谷與海岸山脈最純粹的天然著涎蜜香茶葉。從瑞穗舞鶴台地到富里六十石山，堅持產地單一封罐與友善農法。</p>
+      </div>
+      <div>
+        <div class="footer-title">花蓮四大合作茶區</div>
+        <p>瑞穗舞鶴茶區｜玉里赤科山茶區｜富里六十石山｜光復太巴塱縱谷</p>
+      </div>
+      <div>
+        <div class="footer-title">配送與封罐承諾</div>
+        <p>全館採用防偽封條藏香鐵罐，常溫／低溫達門檻即享免運，急件冷鏈由產區茶廠優先配發。</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="checkoutPanel" aria-label="購物車與結帳櫃台">
+    <div class="checkout-head">
+      <h3>🛍 購物車與結帳櫃台</h3>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="btnClearCart" class="btn btn-sm" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);color:#fff;">清空</button>
+        <button type="button" id="btnCloseCart" class="btn btn-sm" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);color:#fff;">✕ 關閉</button>
+      </div>
+    </div>
+    <div class="checkout-body">
+      <div id="cartItemsHost" class="cart-items-list"></div>
+
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">配送方式與運費</div>
+        <div class="shipping-opts">
+          <button type="button" class="ship-opt active" data-shiptype="standard">
+            <span>📦 標準常溫宅配（滿 $2,000 免運）</span><span class="num">NT$ 100</span>
+          </button>
+          <button type="button" class="ship-opt" data-shiptype="cold">
+            <span>❄️ 低溫保鮮宅配（滿 $3,000 免運）</span><span class="num">NT$ 160</span>
+          </button>
+          <button type="button" class="ship-opt rush" data-shiptype="rush">
+            <span>⚡ 當日鮮採急件冷鏈（優先出貨）</span><span class="num">NT$ 220</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">選擇專屬優惠方案</div>
+        <div class="promo-list" id="promoListHost">
+          <button type="button" class="promo-opt active" data-promo="none" data-expr="S + F" data-label="無優惠（原價結帳）">
+            <span>✨ 原價結帳（不套用折扣）</span><span>原價</span>
+          </button>
+          <button type="button" class="promo-opt" data-promo="minus300" data-expr="(S - 300) + F" data-label="滿 NT$2,000 現折 NT$300">
+            <span>🏮 滿 NT$2,000 現折 NT$300</span><span id="promoHint300">滿額折</span>
+          </button>
+          <button type="button" class="promo-opt" data-promo="group80" data-expr="(S * 0.8) + F" data-label="團購滿 5 罐享 8 折">
+            <span>🤝 團購滿 5 罐享 8 折</span><span id="promoHintGroup">滿5罐</span>
+          </button>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;">
+          <input id="cartPromoCodeInput" class="input" type="text" placeholder="輸入 VIP 折扣碼（如 TEA90 享 9 折）" style="flex:1;font-size:0.79rem;" />
+          <button type="button" class="btn btn-sm" id="btnApplyPromoCode">套用</button>
+        </div>
+        <div id="cartFormulaError" style="font-size:0.77rem;color:var(--danger);margin-top:4px;"></div>
+      </div>
+
+      <div class="price-breakdown">
+        <div class="price-row"><span>商品小計（共 <span id="cartTotalQty" class="num">0</span> 罐）</span><span id="cartSubtotal" class="num">NT$ 0</span></div>
+        <div class="price-row"><span>配送運費</span><span id="cartShipFee" class="num">NT$ 0</span></div>
+        <div class="price-row"><span>套用優惠</span><span id="cartPromoName">無優惠（原價結帳）</span></div>
+        <div class="price-total">
+          <span>應付總計</span>
+          <strong id="cartFinalTotal" class="num">NT$ 0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-amber" id="btnSubmitOrder" style="width:100%;padding:12px;font-size:0.95rem;" disabled>
+        確認結帳並送出訂單
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+// === ALGO_CORE_START ===
+/**
+ * Layer 1: ADT 資料模型
+ */
+class TeaBatch {
+  constructor({ id, name, region, cultivar = '大葉烏龍', honeyScore, weightG = 600 }) {
+    this.id = id;
+    this.name = name;
+    this.region = region;
+    this.cultivar = cultivar;
+    this.honeyScore = Number(honeyScore);
+    this.weightG = Number(weightG);
+  }
+}
+
+class TeaProduct {
+  constructor({ id, sku, name, region, cultivar = '大葉烏龍', price, score = 90, stock = 20, altitude = 400, spec = '150g 藏香鐵罐', soldCount = 0, color = '', desc = '' }) {
+    this.id = id;
+    this.sku = sku;
+    this.name = name;
+    this.region = region;
+    this.cultivar = cultivar;
+    this.price = Number(price);
+    this.score = Number(score);
+    this.honeyScore = Number(score);
+    this.stock = Number(stock);
+    this.altitude = Number(altitude);
+    this.spec = spec;
+    this.soldCount = Number(soldCount);
+    this.color = color;
+    this.desc = desc || `${region}友善耕作・${cultivar}天然著涎蜜韻`;
+  }
+}
+
+class TeaOrder {
+  constructor({ orderId, productName, region, regionBreakdown = null, qty, formula, totalPrice, orderType, priority, factory = '舞鶴茶廠', processMin = 15, seq = 0 }) {
+    this.orderId = orderId;
+    this.productName = productName;
+    this.region = region;
+    this.regionBreakdown = regionBreakdown;
+    this.qty = Number(qty);
+    this.formula = formula;
+    this.totalPrice = Number(totalPrice);
+    this.orderType = orderType; // 'rush' | 'cold' | 'standard' | 'normal'
+    this.priority = Number(priority);
+    this.factory = factory;
+    this.processMin = Number(processMin);
+    this.seq = seq;
+  }
+}
+
+class AwardRecord {
+  constructor({ awardId, timestamp, rank, batchName, region, score, mode, listed = false }) {
+    this.awardId = awardId;
+    this.timestamp = timestamp;
+    this.rank = rank;
+    this.batchName = batchName;
+    this.region = region;
+    this.score = Number(score);
+    this.mode = mode;
+    this.listed = Boolean(listed);
+  }
+}
+
+class SaleRecord {
+  constructor({ saleId, timestamp, orderId, productName, region, regionBreakdown = null, qty, formula, totalPrice, scheduleType, orderType, waitTimeMin }) {
+    this.saleId = saleId;
+    this.timestamp = timestamp;
+    this.orderId = orderId;
+    this.productName = productName;
+    this.region = region;
+    this.regionBreakdown = regionBreakdown;
+    this.qty = Number(qty);
+    this.formula = formula;
+    this.totalPrice = Number(totalPrice);
+    this.scheduleType = scheduleType;
+    this.orderType = orderType;
+    this.waitTimeMin = Number(waitTimeMin);
+  }
+}
+
+/**
+ * 模組 2：插入排序（支援自訂比較函式，預設依 honeyScore 降冪）
+ */
+class InsertionSortEngine {
+  static generateSteps(items, compareFn = null) {
+    const cmp = compareFn || ((a, b) => (b.honeyScore ?? 0) - (a.honeyScore ?? 0));
+    const arr = items.map(b => ({ ...b }));
+    const steps = [];
+    let comparisons = 0;
+    let shifts = 0;
+
+    for (let i = 1; i < arr.length; i++) {
+      const key = { ...arr[i] };
+      let j = i - 1;
+      while (j >= 0) {
+        comparisons++;
+        if (cmp(key, arr[j]) < 0) {
+          arr[j + 1] = { ...arr[j] };
+          shifts++;
+          j--;
+        } else break;
+      }
+      arr[j + 1] = key;
+    }
+    steps.push({ array: arr.map(x => ({ ...x })), comparisons, shifts });
+    return { sorted: arr, steps, comparisons, shifts };
+  }
+}
+
+/**
+ * 模組 2：選擇樹（Winner Tree & Loser Tree，支援自訂比較器）
+ */
+class SelectionTreeEngine {
+  static REGIONS = ['舞鶴', '赤科山', '六十石山', '光復'];
+
+  constructor(lanes, mode = 'winner', compareFn = null) {
+    this.mode = mode;
+    this.compareFn = compareFn || ((a, b) => (b.honeyScore ?? 0) - (a.honeyScore ?? 0));
+    this.lanes = lanes.map(lane => lane.map(b => ({ ...b })));
+    this.pointers = [0, 0, 0, 0];
+    this.comparisons = 0;
+    this.tree = new Array(8).fill(null);
+    this.champion = null;
+  }
+
+  _getCurrent(laneIdx) {
+    const idx = this.pointers[laneIdx];
+    const b = this.lanes[laneIdx]?.[idx];
+    return b ? { ...b, laneIdx } : { id: `SENTINEL_${laneIdx}`, name: '已全數出列', region: SelectionTreeEngine.REGIONS[laneIdx], honeyScore: -Infinity, laneIdx, sentinel: true };
+  }
+
+  _isBetter(a, b) {
+    if (!a || a.sentinel) return false;
+    if (!b || b.sentinel) return true;
+    const diff = this.compareFn(a, b);
+    if (diff !== 0) return diff < 0;
+    return a.laneIdx < b.laneIdx;
+  }
+
+  buildWithSteps() {
+    const steps = [];
+    this.comparisons = 0;
+    this.tree = new Array(8).fill(null);
+    for (let k = 0; k < 4; k++) this.tree[4 + k] = this._getCurrent(k);
+
+    if (this.mode === 'winner') {
+      for (let i = 3; i >= 1; i--) {
+        const left = this.tree[i * 2];
+        const right = this.tree[i * 2 + 1];
+        this.comparisons++;
+        this.tree[i] = this._isBetter(left, right) ? { ...left } : { ...right };
+      }
+      this.champion = this.tree[1];
+    } else {
+      const winners = new Array(8).fill(null);
+      for (let k = 0; k < 4; k++) winners[4 + k] = this.tree[4 + k];
+      for (let i = 3; i >= 1; i--) {
+        const left = winners[i * 2];
+        const right = winners[i * 2 + 1];
+        this.comparisons++;
+        const leftWins = this._isBetter(left, right);
+        winners[i] = leftWins ? { ...left } : { ...right };
+        this.tree[i] = leftWins ? { ...right } : { ...left };
+      }
+      this.champion = winners[1] ? { ...winners[1] } : null;
+    }
+    steps.push({ champion: this.champion ? { ...this.champion } : null, comparisons: this.comparisons });
+    return steps;
+  }
+
+  popChampionWithSteps() {
+    const steps = [];
+    const currentChamp = this.mode === 'winner' ? this.tree[1] : this.champion;
+    if (!currentChamp || currentChamp.sentinel) return { popped: null, steps };
+
+    const popped = { ...currentChamp };
+    const laneIdx = popped.laneIdx;
+    this.pointers[laneIdx]++;
+    const nextLeaf = this._getCurrent(laneIdx);
+    this.tree[4 + laneIdx] = nextLeaf;
+
+    if (this.mode === 'winner') {
+      let node = Math.floor((4 + laneIdx) / 2);
+      while (node >= 1) {
+        const left = this.tree[node * 2];
+        const right = this.tree[node * 2 + 1];
+        this.comparisons++;
+        this.tree[node] = this._isBetter(left, right) ? { ...left } : { ...right };
+        node = Math.floor(node / 2);
+      }
+      this.champion = this.tree[1];
+    } else {
+      let challenger = { ...nextLeaf };
+      let parent = Math.floor((4 + laneIdx) / 2);
+      while (parent >= 1) {
+        const storedLoser = this.tree[parent];
+        this.comparisons++;
+        if (!this._isBetter(challenger, storedLoser)) {
+          this.tree[parent] = { ...challenger };
+          challenger = { ...storedLoser };
+        }
+        parent = Math.floor(parent / 2);
+      }
+      this.champion = { ...challenger };
+    }
+    steps.push({ popped, nextChamp: this.champion, comparisons: this.comparisons });
+    return { popped, steps };
+  }
+}
+
+/**
+ * 模組 5：二元搜尋樹（依 price 建樹）
+ */
+class BSTNode {
+  constructor(product) {
+    this.product = { ...product };
+    this.price = product.price;
+    this.id = product.id;
+    this.left = null;
+    this.right = null;
+  }
+}
+
+class BSTEngine {
+  constructor(products = []) {
+    this.root = null;
+    for (const p of products) this._insertSilent(p);
+  }
+
+  static _cmpKey(priceA, idA, priceB, idB) {
+    if (priceA !== priceB) return priceA - priceB;
+    return String(idA).localeCompare(String(idB));
+  }
+
+  _insertSilent(product) {
+    if (!this.root) { this.root = new BSTNode(product); return true; }
+    let curr = this.root;
+    while (curr) {
+      const diff = BSTEngine._cmpKey(product.price, product.id, curr.price, curr.id);
+      if (diff === 0) return false;
+      if (diff < 0) {
+        if (!curr.left) { curr.left = new BSTNode(product); return true; }
+        curr = curr.left;
+      } else {
+        if (!curr.right) { curr.right = new BSTNode(product); return true; }
+        curr = curr.right;
+      }
+    }
+    return false;
+  }
+
+  insertWithSteps(product) {
+    let comparisons = 0;
+    if (!this.root) { this.root = new BSTNode(product); return { ok: true, steps: [], comparisons }; }
+    let curr = this.root;
+    while (curr) {
+      comparisons++;
+      const diff = BSTEngine._cmpKey(product.price, product.id, curr.price, curr.id);
+      if (diff === 0) return { ok: false, reason: 'duplicate', steps: [], comparisons };
+      if (diff < 0) {
+        if (!curr.left) { curr.left = new BSTNode(product); break; }
+        curr = curr.left;
+      } else {
+        if (!curr.right) { curr.right = new BSTNode(product); break; }
+        curr = curr.right;
+      }
+    }
+    return { ok: true, steps: [], comparisons };
+  }
+
+  searchWithSteps(price) {
+    const target = Number(price);
+    let comparisons = 0;
+    let curr = this.root;
+    while (curr) {
+      comparisons++;
+      if (target === curr.price) return { found: { ...curr.product }, steps: [], comparisons };
+      curr = target < curr.price ? curr.left : curr.right;
+    }
+    return { found: null, steps: [], comparisons };
+  }
+
+  searchById(id) {
+    const walk = (n) => {
+      if (!n) return null;
+      if (n.id === id) return { ...n.product };
+      return walk(n.left) || walk(n.right);
+    };
+    return walk(this.root);
+  }
+
+  updateProductById(id, updater) {
+    const walk = (n) => {
+      if (!n) return false;
+      if (n.id === id) { updater(n.product); return true; }
+      return walk(n.left) || walk(n.right);
+    };
+    return walk(this.root);
+  }
+
+  replaceProductById(id, nextProduct) {
+    const existing = this.searchById(id);
+    if (!existing) return { ok: false, reason: 'not_found' };
+    if (existing.price === nextProduct.price) {
+      this.updateProductById(id, (prod) => Object.assign(prod, nextProduct));
+      return { ok: true, reindexed: false };
+    }
+    this.deleteById(id);
+    const ins = this.insertWithSteps(nextProduct);
+    return { ok: ins.ok, reindexed: true };
+  }
+
+  deleteById(id) {
+    const target = this.searchById(id);
+    if (!target) return false;
+    const removeRec = (node) => {
+      if (!node) return null;
+      const diff = BSTEngine._cmpKey(target.price, target.id, node.price, node.id);
+      if (diff < 0) { node.left = removeRec(node.left); return node; }
+      if (diff > 0) { node.right = removeRec(node.right); return node; }
+      if (!node.left && !node.right) return null;
+      if (!node.left) return node.right;
+      if (!node.right) return node.left;
+      let succ = node.right;
+      while (succ.left) succ = succ.left;
+      node.product = { ...succ.product };
+      node.price = succ.price;
+      node.id = succ.id;
+      const removeSucc = (sub) => {
+        if (!sub) return null;
+        const sd = BSTEngine._cmpKey(succ.price, succ.id, sub.price, sub.id);
+        if (sd < 0) { sub.left = removeSucc(sub.left); return sub; }
+        if (sd > 0) { sub.right = removeSucc(sub.right); return sub; }
+        return sub.right;
+      };
+      node.right = removeSucc(node.right);
+      return node;
+    };
+    this.root = removeRec(this.root);
+    return true;
+  }
+
+  deleteWithSteps(price) {
+    const target = Number(price);
+    let comparisons = 0;
+    let deleted = false;
+    const removeRec = (node, key) => {
+      if (!node) return null;
+      comparisons++;
+      if (key < node.price) { node.left = removeRec(node.left, key); return node; }
+      if (key > node.price) { node.right = removeRec(node.right, key); return node; }
+      deleted = true;
+      if (!node.left && !node.right) return null;
+      if (!node.left) return node.right;
+      if (!node.right) return node.left;
+      let succ = node.right;
+      while (succ.left) succ = succ.left;
+      node.product = { ...succ.product };
+      node.price = succ.price;
+      node.id = succ.id;
+      node.right = removeRec(node.right, succ.price);
+      return node;
+    };
+    this.root = removeRec(this.root, target);
+    return { deleted, steps: [], comparisons };
+  }
+
+  inorder() {
+    const out = [];
+    const walk = (n) => { if (!n) return; walk(n.left); out.push({ ...n.product }); walk(n.right); };
+    walk(this.root);
+    return out;
+  }
+
+  inorderWithSteps() {
+    return { list: this.inorder(), steps: [], comparisons: 0 };
+  }
+
+  rangeSearchWithSteps(minP, maxP) {
+    const min = Math.min(Number(minP), Number(maxP));
+    const max = Math.max(Number(minP), Number(maxP));
+    const matched = [];
+    let comparisons = 0;
+    const walk = (n) => {
+      if (!n) return;
+      comparisons++;
+      if (n.price >= min) walk(n.left);
+      if (n.price >= min && n.price <= max) matched.push({ ...n.product });
+      if (n.price <= max) walk(n.right);
+    };
+    walk(this.root);
+    return { matched, steps: [], comparisons };
+  }
+}
+
+/**
+ * 模組 5：前／中／後序算式引擎（支援變數 P, Q, S, F）
+ */
+class ExpressionEngine {
+  static PRECEDENCE = { '+': 1, '-': 1, '*': 2, '/': 2 };
+
+  static tokenize(expr, vars = { P: 0, Q: 1, S: 0, F: 0 }) {
+    const clean = String(expr || '').trim();
+    if (!clean) throw new Error('計價公式不可為空白');
+    const tokens = [];
+    let i = 0;
+    while (i < clean.length) {
+      const ch = clean[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if ('+-*/()'.includes(ch)) {
+        const prev = tokens[tokens.length - 1];
+        if (ch === '-' && (!prev || prev.type === 'op' || prev.value === '(')) {
+          let numStr = '-';
+          i++;
+          while (i < clean.length && /[0-9.]/.test(clean[i])) numStr += clean[i++];
+          if (numStr === '-' || isNaN(Number(numStr))) throw new Error('負號後方缺少有效數字');
+          tokens.push({ type: 'num', raw: numStr, value: Number(numStr) });
+          continue;
+        }
+        tokens.push({ type: ch === '(' || ch === ')' ? 'paren' : 'op', raw: ch, value: ch });
+        i++;
+        continue;
+      }
+      if (/[0-9.]/.test(ch)) {
+        let numStr = '';
+        while (i < clean.length && /[0-9.]/.test(clean[i])) numStr += clean[i++];
+        const numVal = Number(numStr);
+        if (isNaN(numVal)) throw new Error(`無效數字：${numStr}`);
+        tokens.push({ type: 'num', raw: numStr, value: numVal });
+        continue;
+      }
+      const upper = ch.toUpperCase();
+      if (upper === 'P' || upper === 'Q' || upper === 'S' || upper === 'F') {
+        tokens.push({ type: 'num', raw: upper, value: Number(vars[upper] ?? 0) });
+        i++;
+        continue;
+      }
+      throw new Error(`不支援的字元「${ch}」（僅支援數字、S、P、Q、F 與 + - * / ( )）`);
+    }
+    return tokens;
+  }
+
+  static infixToPostfix(tokens) {
+    const output = [];
+    const opStack = [];
+    for (const tok of tokens) {
+      if (tok.type === 'num') output.push(tok);
+      else if (tok.value === '(') opStack.push(tok);
+      else if (tok.value === ')') {
+        let found = false;
+        while (opStack.length) {
+          const top = opStack.pop();
+          if (top.value === '(') { found = true; break; }
+          output.push(top);
+        }
+        if (!found) throw new Error('括號不匹配：缺少左括號 (');
+      } else if (tok.type === 'op') {
+        while (opStack.length) {
+          const top = opStack[opStack.length - 1];
+          if (top.type === 'op' && ExpressionEngine.PRECEDENCE[top.value] >= ExpressionEngine.PRECEDENCE[tok.value]) {
+            output.push(opStack.pop());
+          } else break;
+        }
+        opStack.push(tok);
+      }
+    }
+    while (opStack.length) {
+      const top = opStack.pop();
+      if (top.value === '(' || top.value === ')') throw new Error('括號不匹配：存在多餘括號');
+      output.push(top);
+    }
+    return output;
+  }
+
+  static infixToPrefix(tokens) {
+    const rev = [...tokens].reverse().map(t => {
+      if (t.value === '(') return { ...t, value: ')', raw: ')' };
+      if (t.value === ')') return { ...t, value: '(', raw: '(' };
+      return t;
+    });
+    const out = [];
+    const opStack = [];
+    for (const tok of rev) {
+      if (tok.type === 'num') out.push(tok);
+      else if (tok.value === '(') opStack.push(tok);
+      else if (tok.value === ')') {
+        while (opStack.length && opStack[opStack.length - 1].value !== '(') out.push(opStack.pop());
+        opStack.pop();
+      } else {
+        while (opStack.length && opStack[opStack.length - 1].type === 'op' &&
+          ExpressionEngine.PRECEDENCE[opStack[opStack.length - 1].value] > ExpressionEngine.PRECEDENCE[tok.value]) {
+          out.push(opStack.pop());
+        }
+        opStack.push(tok);
+      }
+    }
+    while (opStack.length) out.push(opStack.pop());
+    return out.reverse();
+  }
+
+  static evaluatePostfixWithSteps(postfixTokens) {
+    const stack = [];
+    const steps = [];
+    for (let idx = 0; idx < postfixTokens.length; idx++) {
+      const tok = postfixTokens[idx];
+      if (tok.type === 'num') {
+        stack.push(tok.value);
+        steps.push({ tokenIndex: idx, stack: [...stack] });
+      } else if (tok.type === 'op') {
+        if (stack.length < 2) throw new Error('計價公式格式有誤');
+        const b = stack.pop();
+        const a = stack.pop();
+        let res = 0;
+        if (tok.value === '+') res = a + b;
+        else if (tok.value === '-') res = a - b;
+        else if (tok.value === '*') res = a * b;
+        else if (tok.value === '/') {
+          if (Math.abs(b) < 1e-9) throw new Error('除數不可為 0');
+          res = a / b;
+        }
+        res = Math.round(res * 100) / 100;
+        stack.push(res);
+        steps.push({ tokenIndex: idx, stack: [...stack] });
+      }
+    }
+    if (stack.length !== 1) throw new Error('計價公式格式有誤');
+    return { result: stack[0], steps };
+  }
+
+  static runAll(expr, vars) {
+    const infixTokens = ExpressionEngine.tokenize(expr, vars);
+    const postfixTokens = ExpressionEngine.infixToPostfix(infixTokens);
+    const prefixTokens = ExpressionEngine.infixToPrefix(infixTokens);
+    const { result, steps } = ExpressionEngine.evaluatePostfixWithSteps(postfixTokens);
+    return {
+      infixStr: infixTokens.map(t => t.raw).join(' '),
+      prefixStr: prefixTokens.map(t => t.raw).join(' '),
+      postfixStr: postfixTokens.map(t => t.raw).join(' '),
+      postfixTokens,
+      result,
+      steps
+    };
+  }
+}
+
+/**
+ * 模組 4：排程引擎（OrderQueue + OrderMaxHeap + LeftistTree）
+ */
+class OrderQueue {
+  constructor(orders = []) { this.items = orders.map(o => ({ ...o })); }
+  enqueue(order) { this.items.push({ ...order }); }
+  dequeue() { return this.items.shift() || null; }
+  removeByOrderId(orderId) { this.items = this.items.filter(o => o.orderId !== orderId); }
+  size() { return this.items.length; }
+}
+
+class OrderMaxHeap {
+  constructor(orders = []) {
+    this.heap = [];
+    for (const o of orders) this.insertSilent(o);
+  }
+  static _higher(a, b) {
+    if (a.priority !== b.priority) return a.priority > b.priority;
+    return (a.seq ?? 0) < (b.seq ?? 0);
+  }
+  insertSilent(order) {
+    this.heap.push({ ...order });
+    let idx = this.heap.length - 1;
+    while (idx > 0) {
+      const p = Math.floor((idx - 1) / 2);
+      if (OrderMaxHeap._higher(this.heap[idx], this.heap[p])) {
+        [this.heap[idx], this.heap[p]] = [this.heap[p], this.heap[idx]];
+        idx = p;
+      } else break;
+    }
+  }
+  extractMax() {
+    if (!this.heap.length) return null;
+    const max = { ...this.heap[0] };
+    const last = this.heap.pop();
+    if (this.heap.length > 0) {
+      this.heap[0] = last;
+      let idx = 0;
+      while (true) {
+        const l = idx * 2 + 1, r = idx * 2 + 2;
+        let largest = idx;
+        if (l < this.heap.length && OrderMaxHeap._higher(this.heap[l], this.heap[largest])) largest = l;
+        if (r < this.heap.length && OrderMaxHeap._higher(this.heap[r], this.heap[largest])) largest = r;
+        if (largest !== idx) {
+          [this.heap[idx], this.heap[largest]] = [this.heap[largest], this.heap[idx]];
+          idx = largest;
+        } else break;
+      }
+    }
+    return max;
+  }
+  getSortedSnapshot() {
+    return [...this.heap].sort((a, b) => (OrderMaxHeap._higher(a, b) ? -1 : 1));
+  }
+  removeByOrderId(orderId) {
+    const rest = this.heap.filter(o => o.orderId !== orderId);
+    this.heap = [];
+    for (const o of rest) this.insertSilent(o);
+  }
+  size() { return this.heap.length; }
+}
+
+class LeftistNode {
+  constructor(order) {
+    this.order = { ...order };
+    this.priority = order.priority;
+    this.seq = order.seq ?? 0;
+    this.left = null;
+    this.right = null;
+    this.npl = 1;
+  }
+}
+
+class LeftistTree {
+  static getNpl(node) { return node ? node.npl : 0; }
+  static clone(node) {
+    if (!node) return null;
+    const copy = new LeftistNode(node.order);
+    copy.npl = node.npl;
+    copy.left = LeftistTree.clone(node.left);
+    copy.right = LeftistTree.clone(node.right);
+    return copy;
+  }
+  static _higher(a, b) {
+    if (a.priority !== b.priority) return a.priority > b.priority;
+    return a.seq < b.seq;
+  }
+  static fromOrders(orders) {
+    let root = null;
+    for (const o of orders) root = LeftistTree.merge(root, new LeftistNode(o));
+    return root;
+  }
+  static merge(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    if (!LeftistTree._higher(a, b)) [a, b] = [b, a];
+    a.right = LeftistTree.merge(a.right, b);
+    if (LeftistTree.getNpl(a.left) < LeftistTree.getNpl(a.right)) {
+      [a.left, a.right] = [a.right, a.left];
+    }
+    a.npl = LeftistTree.getNpl(a.right) + 1;
+    return a;
+  }
+  static mergeWithSteps(rootA, rootB) {
+    const mergedRoot = LeftistTree.merge(LeftistTree.clone(rootA), LeftistTree.clone(rootB));
+    return { mergedRoot, steps: [], comparisons: 0, swaps: 0 };
+  }
+  static deleteMax(root) {
+    if (!root) return { maxOrder: null, newRoot: null };
+    return { maxOrder: { ...root.order }, newRoot: LeftistTree.merge(root.left, root.right) };
+  }
+  static countNodes(node) {
+    if (!node) return 0;
+    return 1 + LeftistTree.countNodes(node.left) + LeftistTree.countNodes(node.right);
+  }
+  static toPriorityList(root) {
+    const out = [];
+    let cur = LeftistTree.clone(root);
+    while (cur) {
+      const { maxOrder, newRoot } = LeftistTree.deleteMax(cur);
+      out.push(maxOrder);
+      cur = newRoot;
+    }
+    return out;
+  }
+  static removeByOrderId(root, orderId) {
+    if (!root) return null;
+    if (root.order.orderId === orderId) return LeftistTree.merge(root.left, root.right);
+    root.left = LeftistTree.removeByOrderId(root.left, orderId);
+    root.right = LeftistTree.removeByOrderId(root.right, orderId);
+    if (LeftistTree.getNpl(root.left) < LeftistTree.getNpl(root.right)) {
+      [root.left, root.right] = [root.right, root.left];
+    }
+    root.npl = LeftistTree.getNpl(root.right) + 1;
+    return root;
+  }
+}
+
+function buildCSVContent(headers, rows) {
+  const esc = (val) => {
+    const s = String(val ?? '');
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [headers.map(esc).join(',')];
+  for (const row of rows) lines.push(row.map(esc).join(','));
+  return '\uFEFF' + lines.join('\r\n');
+}
+// === ALGO_CORE_END ===
+
+/**
+ * 系統基礎字典（僅產區與基礎茶葉品種選項，無任何預載商品或訂單）
+ */
+const REGION_PALETTE = {
+  '舞鶴': { band: '#9E3E24', accent: '#C89B54', body: '#1A1D1B', tag: '瑞穗舞鶴台地' },
+  '赤科山': { band: '#6D492F', accent: '#DFB676', body: '#23201E', tag: '玉里赤科山' },
+  '六十石山': { band: '#274C3E', accent: '#C89B54', body: '#17231F', tag: '富里六十石山' },
+  '光復': { band: '#346960', accent: '#D8B376', body: '#1A2422', tag: '光復縱谷' }
+};
+
+function createBaseVarieties() {
+  return [
+    { name: '大葉烏龍', note: '蜜香紅茶經典原種，熟果甜蜜韻', color: '#9E3E24' },
+    { name: '青心烏龍', note: '高山清雅花香，茶湯甘醇細緻', color: '#274C3E' },
+    { name: '金萱', note: '天然淡雅奶香與花蜜尾韻', color: '#3E756B' },
+    { name: '小葉種', note: '小綠葉蟬著涎載體，果蜜濃郁', color: '#6D492F' },
+    { name: '台茶18號', note: '紅玉特有薄荷肉桂與花果香', color: '#8C352E' },
+    { name: '四季春', note: '清揚花香甘爽，冷泡熱沖皆宜', color: '#4A7C59' }
+  ];
+}
+
+function nowTimeStr() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function createTeaCanSVG(product, large = false) {
+  const pal = REGION_PALETTE[product.region] || REGION_PALETTE['舞鶴'];
+  const bandColor = product.color || pal.band;
+  const w = large ? 225 : 144;
+  const h = large ? 250 : 166;
+  const shortTitle = product.name.slice(0, 7);
+  const titleFontSize = shortTitle.length >= 7 ? 9.6 : 10.6;
+  const gradId = `canGrad_${product.id}_${large ? 'L' : 'S'}`;
+
+  return `<svg width="${w}" height="${h}" viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${pal.body}"/>
+        <stop offset="28%" stop-color="#353A37"/>
+        <stop offset="52%" stop-color="${pal.body}"/>
+        <stop offset="100%" stop-color="#0E100F"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="90" cy="184" rx="52" ry="9" fill="rgba(0,0,0,0.16)"/>
+    <rect x="44" y="42" width="92" height="138" rx="10" fill="url(#${gradId})"/>
+    <rect x="44" y="54" width="92" height="3" fill="${pal.accent}" opacity="0.88"/>
+    <rect x="41" y="26" width="98" height="24" rx="7" fill="#1F2321" stroke="${pal.accent}" stroke-width="1"/>
+    <ellipse cx="90" cy="26" rx="49" ry="6" fill="#2D322F" stroke="${pal.accent}" stroke-width="0.9"/>
+    <rect x="83" y="20" width="14" height="34" rx="2" fill="${pal.accent}" opacity="0.92"/>
+    <text x="90" y="41" text-anchor="middle" font-size="7" font-weight="700" fill="#151716">花蓮</text>
+    <rect x="44" y="80" width="92" height="68" fill="${bandColor}"/>
+    <line x1="44" y1="84" x2="136" y2="84" stroke="${pal.accent}" stroke-width="0.9" opacity="0.75"/>
+    <line x1="44" y1="144" x2="136" y2="144" stroke="${pal.accent}" stroke-width="0.9" opacity="0.75"/>
+    <text x="90" y="99" text-anchor="middle" font-size="7.8" letter-spacing="1.8" fill="${pal.accent}" font-weight="600">${pal.tag}</text>
+    <text x="90" y="119" text-anchor="middle" font-size="${titleFontSize}" font-weight="700" fill="#FFFFFF" font-family="serif">${shortTitle}</text>
+    <text x="90" y="136" text-anchor="middle" font-size="7.3" fill="rgba(255,255,255,0.82)" letter-spacing="0.8">${(product.spec || '150g 藏香鐵罐').slice(0, 10)}</text>
+    <rect x="78" y="156" width="24" height="14" rx="2" fill="none" stroke="${pal.accent}" stroke-width="0.8" opacity="0.7"/>
+    <text x="90" y="166" text-anchor="middle" font-size="7.2" fill="${pal.accent}">${(product.cultivar || '蜜香').slice(0, 3)}</text>
+  </svg>`;
+}
+
+function createInitialCatalogProducts() {
+  return [
+    new TeaProduct({ id: 'P-1', sku: 'HL-1180', name: '舞鶴特級蜜香紅茶', region: '舞鶴', cultivar: '大葉烏龍', price: 1180, score: 95, stock: 30, altitude: 320, spec: '150g 藏香鐵罐', soldCount: 0, color: '#9E3E24', desc: '熟果蜜香濃郁・琥珀紅湯溫潤回甘' }),
+    new TeaProduct({ id: 'P-2', sku: 'HL-0680', name: '光復有機冷泡蜜紅', region: '光復', cultivar: '台茶18號', price: 680, score: 86, stock: 45, altitude: 180, spec: '立體茶包 20 入', soldCount: 0, color: '#8C352E', desc: '玉米澱粉立體茶包・冷泡甘甜爽口' }),
+    new TeaProduct({ id: 'P-3', sku: 'HL-2180', name: '赤科山雲霧金獎罐', region: '赤科山', cultivar: '小葉種', price: 2180, score: 96, stock: 16, altitude: 920, spec: '150g 典藏罐', soldCount: 0, color: '#6D492F', desc: '高海拔手工採摘・花果蜜韻層次豐富' }),
+    new TeaProduct({ id: 'P-4', sku: 'HL-0480', name: '光復初夏紅茶輕享盒', region: '光復', cultivar: '四季春', price: 480, score: 82, stock: 50, altitude: 160, spec: '100g 輕巧盒', soldCount: 0, color: '#4A7C59', desc: '日常品茗入門首選・清甜紅棗木質香' }),
+    new TeaProduct({ id: 'P-5', sku: 'HL-0880', name: '六十石山蜜香金萱', region: '六十石山', cultivar: '金萱', price: 880, score: 89, stock: 36, altitude: 850, spec: '150g 藏香鐵罐', soldCount: 0, color: '#3E756B', desc: '奶香揉合天然著涎蜜甜・口感綿密' }),
+    new TeaProduct({ id: 'P-6', sku: 'HL-1680', name: '赤科窯焙小葉蜜香盒', region: '赤科山', cultivar: '小葉種', price: 1680, score: 93, stock: 22, altitude: 900, spec: '300g 雙罐禮盒', soldCount: 0, color: '#6D492F', desc: '傳統炭火慢焙・贈禮體面古典雙罐' }),
+    new TeaProduct({ id: 'P-7', sku: 'HL-1380', name: '舞鶴柚花烏龍雙入組', region: '舞鶴', cultivar: '青心烏龍', price: 1380, score: 91, stock: 24, altitude: 280, spec: '200g 雙罐組', soldCount: 0, color: '#274C3E', desc: '鶴岡老欉文旦花窨製・花香茶韻交融' }),
+    new TeaProduct({ id: 'P-8', sku: 'HL-2680', name: '花蓮山海頂級茶王罐', region: '六十石山', cultivar: '青心烏龍', price: 2680, score: 98, stock: 12, altitude: 960, spec: '150g 限量燙金', soldCount: 0, color: '#274C3E', desc: '年度限量頭等批次・典藏燙金防偽禮盒' })
+  ];
+}
+
+const initialBST = new BSTEngine(createInitialCatalogProducts());
+
+/**
+ * 全域應用狀態（保留商品目錄，購物車、訂單與交易帳本從 0 開始）
+ */
+const AppState = {
+  activeTab: 'tab-shop',
+  orderSeqCounter: 1001,
+  saleCounter: 1,
+  prodCounter: 9,
+
+  varieties: createBaseVarieties(),
+  bst: initialBST,
+  editingProdId: null,
+
+  // 線上茶行統一篩選狀態
+  shopRegionFilter: 'ALL',
+  shopVarietyFilter: 'ALL',
+  shopSortBy: 'priceAsc',
+
+  // 多品項購物車 [{ prodId, qty }]
+  cart: [],
+  cartShipType: 'standard',
+  cartPromoKey: 'none',
+  cartFormula: 'S + F',
+  cartPromoLabel: '無優惠（原價結帳）',
+  cartFinalTotal: 0,
+  cartShipFee: 0,
+  cartSubtotal: 0,
+
+  // 好茶排行
+  rankSelectedRegions: new Set(['舞鶴', '赤科山', '六十石山', '光復']),
+
+  // 出貨調度（單一同步訂單池 + 排程模式切換）
+  dispatchMode: 'fifo', // 'fifo' | 'smart'
+  queue: new OrderQueue([]),
+  heap: new OrderMaxHeap([]),
+
+  // 營運報表
+  salesHistory: []
+};
+
+function showToast(msg, actionLabel, onAction) {
+  const host = document.getElementById('toastHost');
+  while (host.children.length >= 2) host.firstElementChild.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  const txt = document.createElement('div');
+  txt.textContent = msg;
+  el.appendChild(txt);
+  if (actionLabel && onAction) {
+    const acts = document.createElement('div');
+    acts.className = 'toast-actions';
+    const b = document.createElement('button');
+    b.className = 'btn btn-sm btn-amber';
+    b.textContent = actionLabel;
+    b.onclick = () => { onAction(); el.remove(); };
+    acts.appendChild(b);
+    el.appendChild(acts);
+  }
+  host.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+
+function switchTab(tabId) {
+  AppState.activeTab = tabId;
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tabId === 'tab-rank') renderRankTab();
+  if (tabId === 'tab-admin') renderAdminTab();
+  if (tabId === 'tab-dispatch') renderDispatchTab();
+  if (tabId === 'tab-report') renderReportTab();
+}
+
+/**
+ * 同步茶葉品種下拉選單
+ */
+function syncVarietySelects() {
+  const vList = AppState.varieties;
+  const shopSel = document.getElementById('shopVarietyFilter');
+  const rankSel = document.getElementById('rankVarietySelect');
+  const adminSel = document.getElementById('prodNewVariety');
+
+  const keepShop = shopSel.value;
+  const keepRank = rankSel.value;
+  const keepAdmin = adminSel.value;
+
+  shopSel.innerHTML = '<option value="ALL">全部品種</option>' + vList.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+  rankSel.innerHTML = '<option value="ALL">全部品種</option>' + vList.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+  adminSel.innerHTML = vList.map(v => `<option value="${v.name}">${v.name}</option>`).join('') + '<option value="__NEW__">＋ 新增自訂品種...</option>';
+
+  if (vList.some(v => v.name === keepShop)) shopSel.value = keepShop;
+  if (vList.some(v => v.name === keepRank)) rankSel.value = keepRank;
+  if (keepAdmin === '__NEW__' || vList.some(v => v.name === keepAdmin)) adminSel.value = keepAdmin;
+}
+
+/**
+ * 頁面 1：線上茶行 + 多品項購物車
+ */
+function renderHeroCan() {
+  const host = document.getElementById('heroCanHost');
+  const all = AppState.bst.inorder();
+  const top = [...all].sort((a, b) => (b.score - a.score) || (b.price - a.price))[0];
+  const sample = top || { id: 'HERO', name: '舞鶴蜜香紅茶', region: '舞鶴', cultivar: '大葉烏龍', spec: '產地嚴選封罐' };
+  host.innerHTML = createTeaCanSVG(sample, true);
+}
+
+function getCartQtyForId(prodId) {
+  const hit = AppState.cart.find(item => item.prodId === prodId);
+  return hit ? hit.qty : 0;
+}
+
+function addToCartById(prodId) {
+  const prod = AppState.bst.searchById(prodId);
+  if (!prod) return;
+  if (prod.stock <= 0) {
+    showToast(`「${prod.name}」目前已售完，請先至茶品管理補貨！`);
+    return;
+  }
+  const existing = AppState.cart.find(item => item.prodId === prodId);
+  if (existing) {
+    if (existing.qty >= prod.stock) {
+      showToast(`「${prod.name}」購物車數量已達現有庫存上限（${prod.stock} 罐）`);
+      return;
+    }
+    existing.qty++;
+  } else {
+    AppState.cart.push({ prodId: prod.id, qty: 1 });
+  }
+  renderCartAndCalc();
+  renderShopProducts();
+  showToast(`✓ 已將「${prod.name}」加入購物車`, '開啟購物車', () => openCartDrawer());
+}
+
+function getFilteredAndSortedShopProducts() {
+  const minRaw = document.getElementById('shopRangeMin')?.value ?? '';
+  const maxRaw = document.getElementById('shopRangeMax')?.value ?? '';
+  const kwRaw = (document.getElementById('shopSearchInput')?.value ?? '').trim().toLowerCase();
+
+  const minVal = minRaw !== '' ? Number(minRaw) : 0;
+  const maxVal = maxRaw !== '' ? Number(maxRaw) : Infinity;
+
+  // 先利用 BST 區間查詢篩出符合預算範圍的茶品，再疊加產區、品種與關鍵字
+  const baseList = (minRaw !== '' || maxRaw !== '')
+    ? AppState.bst.rangeSearchWithSteps(minVal, maxVal).matched
+    : AppState.bst.inorder();
+
+  const filtered = baseList.filter(p => {
+    if (AppState.shopRegionFilter !== 'ALL' && p.region !== AppState.shopRegionFilter) return false;
+    if (AppState.shopVarietyFilter !== 'ALL' && p.cultivar !== AppState.shopVarietyFilter) return false;
+    if (kwRaw) {
+      const hay = `${p.name} ${p.cultivar} ${p.region} ${p.desc} ${p.spec} ${p.price}`.toLowerCase();
+      if (!hay.includes(kwRaw)) return false;
+    }
+    return true;
+  });
+
+  if (AppState.shopSortBy === 'priceDesc') filtered.sort((a, b) => b.price - a.price);
+  else if (AppState.shopSortBy === 'scoreDesc') filtered.sort((a, b) => (b.score - a.score) || (a.price - b.price));
+  else filtered.sort((a, b) => a.price - b.price);
+
+  return { filtered, hasActiveFilter: AppState.shopRegionFilter !== 'ALL' || AppState.shopVarietyFilter !== 'ALL' || minRaw !== '' || maxRaw !== '' || kwRaw !== '' };
+}
+
+function renderShopProducts() {
+  const grid = document.getElementById('shopProductGrid');
+  const allProducts = AppState.bst.inorder();
+  document.getElementById('shopCountLabel').textContent = allProducts.length;
+
+  const { filtered: list, hasActiveFilter } = getFilteredAndSortedShopProducts();
+  document.getElementById('shopFilterHint').textContent = hasActiveFilter ? `目前符合條件共 ${list.length} 款` : '';
+
+  if (!allProducts.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      <div style="font-size:2rem;">🍵</div>
+      <h3>線上茶行目前尚未上架茶品</h3>
+      <p>請先前往「茶品管理」建立特色茶葉品種並上架花蓮好茶！</p>
+      <button class="btn btn-brand" id="emptyGoAdminBtn">前往茶品管理上架</button>
+    </div>`;
+    document.getElementById('emptyGoAdminBtn').onclick = () => switchTab('tab-admin');
+    return;
+  }
+
+  grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      <h3>查無符合條件的茶品</h3>
+      <p>請放寬產區、品種、預算或關鍵字條件，或點擊上方「清除篩選」。</p>
+    </div>`;
+    return;
+  }
+
+  list.forEach(p => {
+    const inCartQty = getCartQtyForId(p.id);
+    const outOfStock = p.stock <= 0;
+    const reachedLimit = inCartQty >= p.stock && p.stock > 0;
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="product-visual">
+        <span class="product-origin-tag">${p.region}</span>
+        <span class="product-score-tag">評分 ${p.score} 分</span>
+        ${createTeaCanSVG(p, false)}
+      </div>
+      <div class="product-body">
+        <div class="product-title">${p.name}</div>
+        <div class="product-submeta">${p.cultivar}・${p.spec}・庫存 ${p.stock} 罐</div>
+        <div class="product-meta">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price num">NT$ ${p.price.toLocaleString()}</div>
+          <button class="btn btn-sm ${outOfStock ? '' : 'btn-brand'}" ${outOfStock ? 'disabled' : ''}>
+            ${outOfStock ? '已售完' : (reachedLimit ? `已達上限(${inCartQty})` : (inCartQty > 0 ? `＋ 再加一罐(${inCartQty})` : '＋ 加入購物車'))}
+          </button>
+        </div>
+      </div>
+    `;
+    if (!outOfStock) {
+      card.querySelector('button').addEventListener('click', () => addToCartById(p.id));
+    }
+    grid.appendChild(card);
+  });
+}
+
+function calcShippingFee(shipType, subtotal) {
+  if (subtotal <= 0) return 0;
+  if (shipType === 'standard') return subtotal >= 2000 ? 0 : 100;
+  if (shipType === 'cold') return subtotal >= 3000 ? 0 : 160;
+  return 220; // rush 當日鮮採急件冷鏈
+}
+
+function renderCartAndCalc() {
+  const host = document.getElementById('cartItemsHost');
+  const validItems = [];
+  let subtotal = 0;
+  let totalQty = 0;
+
+  // 同步驗證庫存與存在性（以 prodId 精確對應，支援不同茶品相同定價）
+  AppState.cart.forEach(item => {
+    const found = AppState.bst.searchById(item.prodId);
+    if (found && found.stock > 0) {
+      const clampedQty = Math.min(item.qty, found.stock);
+      item.qty = clampedQty;
+      validItems.push({ product: found, qty: clampedQty });
+      subtotal += found.price * clampedQty;
+      totalQty += clampedQty;
+    }
+  });
+  AppState.cart = validItems.map(v => ({ prodId: v.product.id, qty: v.qty }));
+
+  host.innerHTML = '';
+  if (!validItems.length) {
+    host.classList.add('is-empty');
+    host.innerHTML = `<div style="padding:18px 14px;line-height:1.55;text-align:center;color:var(--text-muted);font-size:0.84rem;background:var(--surface-warm);border-radius:var(--radius-sm);">
+      購物車目前是空的，請點擊茶品卡片上的「＋ 加入購物車」。
+    </div>`;
+  } else {
+    host.classList.remove('is-empty');
+    validItems.forEach(({ product, qty }) => {
+      const row = document.createElement('div');
+      row.className = 'cart-row';
+      row.innerHTML = `
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:0.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${product.name}</div>
+          <div class="num" style="font-size:0.74rem;color:var(--text-muted);">${product.region}・${product.cultivar}・NT$ ${product.price.toLocaleString()}</div>
+        </div>
+        <div class="qty-stepper">
+          <button type="button" data-act="minus">-</button>
+          <span class="num">${qty}</span>
+          <button type="button" data-act="plus" ${qty >= product.stock ? 'disabled' : ''}>+</button>
+        </div>
+        <div class="num" style="font-weight:700;font-size:0.84rem;min-width:68px;text-align:right;">$${(product.price * qty).toLocaleString()}</div>
+        <button type="button" data-act="remove" title="移除" style="border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:0.9rem;padding:2px 4px;">✕</button>
+      `;
+      row.querySelector('[data-act="minus"]').onclick = () => {
+        const entry = AppState.cart.find(c => c.prodId === product.id);
+        if (entry) {
+          if (entry.qty > 1) entry.qty--;
+          else AppState.cart = AppState.cart.filter(c => c.prodId !== product.id);
+        }
+        renderCartAndCalc();
+        renderShopProducts();
+      };
+      row.querySelector('[data-act="plus"]').onclick = () => {
+        const entry = AppState.cart.find(c => c.prodId === product.id);
+        if (entry && entry.qty < product.stock) entry.qty++;
+        renderCartAndCalc();
+        renderShopProducts();
+      };
+      row.querySelector('[data-act="remove"]').onclick = () => {
+        AppState.cart = AppState.cart.filter(c => c.prodId !== product.id);
+        renderCartAndCalc();
+        renderShopProducts();
+      };
+      host.appendChild(row);
+    });
+  }
+
+  // 檢查優惠券門檻
+  const btn300 = document.querySelector('[data-promo="minus300"]');
+  const btnGroup = document.querySelector('[data-promo="group80"]');
+  const ok300 = subtotal >= 2000;
+  const okGroup = totalQty >= 5;
+
+  btn300.disabled = !ok300;
+  btnGroup.disabled = !okGroup;
+  document.getElementById('promoHint300').textContent = ok300 ? '已達門檻' : (subtotal > 0 ? `差 $${2000 - subtotal}` : '滿$2,000');
+  document.getElementById('promoHintGroup').textContent = okGroup ? '已達門檻' : (totalQty > 0 ? `差 ${5 - totalQty} 罐` : '滿5罐');
+
+  if ((AppState.cartPromoKey === 'minus300' && !ok300) || (AppState.cartPromoKey === 'group80' && !okGroup)) {
+    AppState.cartPromoKey = 'none';
+    AppState.cartFormula = 'S + F';
+    AppState.cartPromoLabel = '無優惠（原價結帳）';
+    document.querySelectorAll('.promo-opt').forEach(b => b.classList.toggle('active', b.dataset.promo === 'none'));
+  }
+
+  const shipFee = calcShippingFee(AppState.cartShipType, subtotal);
+  AppState.cartSubtotal = subtotal;
+  AppState.cartShipFee = shipFee;
+
+  document.getElementById('cartTotalQty').textContent = totalQty;
+  document.getElementById('cartSubtotal').textContent = `NT$ ${subtotal.toLocaleString()}`;
+  document.getElementById('cartShipFee').textContent = subtotal > 0 && shipFee === 0 ? '免運費 (NT$ 0)' : `NT$ ${shipFee.toLocaleString()}`;
+  document.getElementById('cartPromoName').textContent = AppState.cartPromoLabel;
+
+  const errEl = document.getElementById('cartFormulaError');
+  const submitBtn = document.getElementById('btnSubmitOrder');
+
+  if (!validItems.length) {
+    AppState.cartFinalTotal = 0;
+    errEl.textContent = '';
+    document.getElementById('cartFinalTotal').textContent = 'NT$ 0';
+    document.getElementById('navBagSummary').textContent = '0 件｜NT$ 0';
+    submitBtn.disabled = true;
+    return;
+  }
+
+  try {
+    const res = ExpressionEngine.runAll(AppState.cartFormula, { S: subtotal, P: subtotal, Q: totalQty, F: shipFee });
+    const finalAmt = Math.max(0, Math.round(res.result));
+    AppState.cartFinalTotal = finalAmt;
+    errEl.textContent = '';
+    document.getElementById('cartFinalTotal').textContent = `NT$ ${finalAmt.toLocaleString()}`;
+    document.getElementById('navBagSummary').textContent = `${totalQty} 件｜NT$ ${finalAmt.toLocaleString()}`;
+    submitBtn.disabled = false;
+  } catch (err) {
+    errEl.textContent = `⚠ ${err.message}`;
+    submitBtn.disabled = true;
+  }
+}
+
+/**
+ * 頁面 2：好茶排行（一般消費自選篩選與排名）
+ */
+function renderRankTab() {
+  const host = document.getElementById('rankContentHost');
+  const all = AppState.bst.inorder();
+  if (!all.length) {
+    host.innerHTML = `<div class="empty-state">
+      <div style="font-size:2rem;">🏆</div>
+      <h3>目前尚無上架茶品可進行排行</h3>
+      <p>請先至「茶品管理」新增茶品，消費者即可在此依產區、品種、預算與喜好條件自訂排名。</p>
+      <button class="btn btn-brand" id="rankEmptyGoAdmin">前往茶品管理上架</button>
+    </div>`;
+    document.getElementById('rankEmptyGoAdmin').onclick = () => switchTab('tab-admin');
+    return;
+  }
+
+  const varFilter = document.getElementById('rankVarietySelect').value;
+  const maxPriceRaw = document.getElementById('rankMaxPrice').value;
+  const maxPrice = maxPriceRaw ? Number(maxPriceRaw) : Infinity;
+  const criterion = document.getElementById('rankCriterion').value;
+
+  const filtered = all.filter(p => {
+    if (!AppState.rankSelectedRegions.has(p.region)) return false;
+    if (varFilter !== 'ALL' && p.cultivar !== varFilter) return false;
+    if (p.price > maxPrice) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    host.innerHTML = `<div class="empty-state">
+      <h3>沒有符合篩選條件的好茶</h3>
+      <p>請嘗試勾選更多花蓮產區、切換品種為「全部品種」或提高預算上限。</p>
+    </div>`;
+    return;
+  }
+
+  const compareMap = {
+    score: (a, b) => (b.score - a.score) || (b.soldCount - a.soldCount),
+    sold: (a, b) => (b.soldCount - a.soldCount) || (b.score - a.score),
+    priceAsc: (a, b) => (a.price - b.price) || (b.score - a.score),
+    priceDesc: (a, b) => (b.price - a.price) || (b.score - a.score),
+    altitude: (a, b) => (b.altitude - a.altitude) || (b.score - a.score)
+  };
+  const cmp = compareMap[criterion] || compareMap.score;
+
+  // 各產區內部以插入排序排序，再以選擇樹合併產出全榜排名
+  const lanes = SelectionTreeEngine.REGIONS.map(r => {
+    const sub = filtered.filter(p => p.region === r);
+    return InsertionSortEngine.generateSteps(sub, cmp).sorted;
+  });
+  const selTree = new SelectionTreeEngine(lanes, 'winner', cmp);
+  selTree.buildWithSteps();
+  const ranked = [];
+  for (let i = 0; i < filtered.length; i++) {
+    const { popped } = selTree.popChampionWithSteps();
+    if (popped && !popped.sentinel) ranked.push(popped);
+  }
+
+  const medals = ['🥇 首選推薦', '🥈 人氣亞軍', '🥉 精選季軍'];
+  const podiumHtml = `<div class="podium-grid">
+    ${ranked.slice(0, 3).map((p, idx) => `
+      <div class="podium-card ${idx === 0 ? 'rank-1' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge ${idx === 0 ? 'amber' : ''}">${medals[idx]}</span>
+          <span class="num" style="font-size:0.8rem;font-weight:700;color:var(--brand);">評分 ${p.score}｜海拔 ${p.altitude}m</span>
+        </div>
+        <div style="font-family:var(--font-serif);font-size:1.12rem;font-weight:700;margin-top:4px;">${p.name}</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);">${p.region}・${p.cultivar}・已售 ${p.soldCount} 罐・庫存 ${p.stock}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+          <strong class="num" style="font-family:var(--font-serif);font-size:1.15rem;color:var(--amber);">NT$ ${p.price.toLocaleString()}</strong>
+          <button class="btn btn-sm btn-brand" data-rank-buy="${p.id}" ${p.stock <= 0 ? 'disabled' : ''}>${p.stock <= 0 ? '已售完' : '＋ 加入購物車'}</button>
+        </div>
+      </div>
+    `).join('')}
+  </div>`;
+
+  const tableHtml = `<div class="card">
+    <div class="section-heading" style="margin-bottom:10px;">
+      <div>
+        <h3 style="font-family:var(--font-serif);font-size:1.14rem;">專屬篩選完整排行榜（共 ${ranked.length} 款）</h3>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>茶品名稱</th>
+            <th>產區</th>
+            <th>品種</th>
+            <th>蜜香評分</th>
+            <th>海拔</th>
+            <th>累計銷售</th>
+            <th>庫存</th>
+            <th>售價</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ranked.map((p, idx) => `
+            <tr>
+              <td><strong>第 ${idx + 1} 名</strong></td>
+              <td><strong>${p.name}</strong></td>
+              <td><span class="badge">${p.region}</span></td>
+              <td>${p.cultivar}</td>
+              <td class="num"><strong>${p.score}</strong> 分</td>
+              <td class="num">${p.altitude} m</td>
+              <td class="num">${p.soldCount} 罐</td>
+              <td class="num">${p.stock} 罐</td>
+              <td class="num"><strong>NT$ ${p.price.toLocaleString()}</strong></td>
+              <td><button class="btn btn-sm btn-amber" data-rank-buy="${p.id}" ${p.stock <= 0 ? 'disabled' : ''}>${p.stock <= 0 ? '已售完' : '＋ 加入購物車'}</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  host.innerHTML = podiumHtml + tableHtml;
+  host.querySelectorAll('[data-rank-buy]').forEach(btn => {
+    btn.addEventListener('click', () => addToCartById(btn.dataset.rankBuy));
+  });
+}
+
+/**
+ * 頁面 3：茶品管理後台渲染
+ */
+function toggleInlineVarietyBox(show) {
+  const box = document.getElementById('inlineVarietyBox');
+  if (!box) return;
+  box.style.display = show ? 'flex' : 'none';
+}
+
+function resetAdminForm() {
+  AppState.editingProdId = null;
+  const card = document.getElementById('adminUnifiedFormCard');
+  if (card) card.classList.remove('editing');
+  document.getElementById('adminEditBanner').style.display = 'none';
+  document.getElementById('btnCancelEdit').style.display = 'none';
+  document.getElementById('adminFormTitle').textContent = '📦 上架茶品與品種設定';
+  document.getElementById('adminFormSub').textContent = '可直接選取既有品種或現場建立新品種，上架後立即同步至線上茶行與排行';
+  document.getElementById('btnAddProduct').textContent = '＋ 確認上架至線上茶行';
+
+  document.getElementById('prodNewName').value = '';
+  document.getElementById('prodNewRegion').value = '舞鶴';
+  if (AppState.varieties.length) {
+    document.getElementById('prodNewVariety').value = AppState.varieties[0].name;
+  }
+  document.getElementById('prodNewPrice').value = 1280;
+  document.getElementById('prodNewStock').value = 25;
+  document.getElementById('prodNewScore').value = 94;
+  document.getElementById('prodNewAltitude').value = 450;
+  document.getElementById('prodNewSpec').value = '150g 藏香鐵罐';
+  document.getElementById('prodNewDesc').value = '';
+  document.getElementById('varNewName').value = '';
+  document.getElementById('varNewNote').value = '';
+  toggleInlineVarietyBox(false);
+}
+
+function enterEditProduct(prodId) {
+  const prod = AppState.bst.searchById(prodId);
+  if (!prod) return;
+  AppState.editingProdId = prod.id;
+  syncVarietySelects();
+
+  document.getElementById('prodNewName').value = prod.name;
+  document.getElementById('prodNewRegion').value = prod.region;
+  if (AppState.varieties.some(v => v.name === prod.cultivar)) {
+    document.getElementById('prodNewVariety').value = prod.cultivar;
+  } else if (AppState.varieties.length) {
+    document.getElementById('prodNewVariety').value = AppState.varieties[0].name;
+  }
+  document.getElementById('prodNewPrice').value = prod.price;
+  document.getElementById('prodNewStock').value = prod.stock;
+  document.getElementById('prodNewScore').value = prod.score;
+  document.getElementById('prodNewAltitude').value = prod.altitude;
+  document.getElementById('prodNewSpec').value = prod.spec;
+  document.getElementById('prodNewDesc').value = prod.desc || '';
+  toggleInlineVarietyBox(false);
+
+  const card = document.getElementById('adminUnifiedFormCard');
+  card.classList.add('editing');
+  document.getElementById('adminEditBanner').style.display = 'flex';
+  document.getElementById('adminEditBannerText').textContent = `正在編輯「${prod.name}」（目前售價 NT$ ${prod.price.toLocaleString()}）`;
+  document.getElementById('btnCancelEdit').style.display = 'inline-flex';
+  document.getElementById('adminFormTitle').textContent = '✏️ 編輯已上架茶品';
+  document.getElementById('adminFormSub').textContent = '修改名稱、售價、產區、品種或庫存後點擊儲存，將同步更新線上茶行與購物車';
+  document.getElementById('btnAddProduct').textContent = '💾 儲存茶品變更';
+
+  renderAdminTab();
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function ensureVarietyFromInline() {
+  const name = document.getElementById('varNewName').value.trim();
+  const color = document.getElementById('varNewColor').value;
+  const note = document.getElementById('varNewNote').value.trim() || '花蓮小綠葉蟬天然著涎特色品種';
+  if (!name) {
+    showToast('⚠ 請先輸入新品種名稱');
+    document.getElementById('varNewName').focus();
+    return null;
+  }
+  let vObj = AppState.varieties.find(v => v.name === name);
+  if (!vObj) {
+    vObj = { name, note, color };
+    AppState.varieties.push(vObj);
+    syncVarietySelects();
+  }
+  document.getElementById('prodNewVariety').value = vObj.name;
+  document.getElementById('varNewName').value = '';
+  document.getElementById('varNewNote').value = '';
+  toggleInlineVarietyBox(false);
+  return vObj;
+}
+
+function renderAdminTab() {
+  syncVarietySelects();
+  const prods = AppState.bst.inorder();
+  document.getElementById('varCountSpan').textContent = AppState.varieties.length;
+  document.getElementById('adminProdCountBadge').textContent = `${prods.length} 款在售`;
+
+  const varHost = document.getElementById('varietyListHost');
+  varHost.innerHTML = '';
+  AppState.varieties.forEach(v => {
+    const cnt = prods.filter(p => p.cultivar === v.name).length;
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'variety-chip';
+    chip.title = `${v.note}（點擊快速套用）`;
+    chip.innerHTML = `<span style="width:11px;height:11px;border-radius:50%;background:${v.color};display:inline-block;"></span>
+      <strong>${v.name}</strong>
+      <span style="color:var(--text-muted);font-size:0.74rem;">(${cnt}款)</span>`;
+    chip.addEventListener('click', () => {
+      document.getElementById('prodNewVariety').value = v.name;
+      toggleInlineVarietyBox(false);
+      showToast(`已套用品種「${v.name}」`);
+    });
+    varHost.appendChild(chip);
+  });
+
+  const tableHost = document.getElementById('adminProductTableHost');
+  if (!prods.length) {
+    tableHost.innerHTML = `<div class="empty-state" style="padding:28px;">
+      <h3>尚未上架任何茶品</h3>
+      <p>請使用上方「📦 上架茶品與品種設定」表單新增第一款茶品，線上茶行與好茶排行會立即同步顯示。</p>
+    </div>`;
+    return;
+  }
+
+  tableHost.innerHTML = `<div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>茶品名稱</th>
+          <th>產區</th>
+          <th>品種</th>
+          <th>規格</th>
+          <th>蜜香評分</th>
+          <th>海拔</th>
+          <th>售價</th>
+          <th>庫存</th>
+          <th>已售</th>
+          <th>管理操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${prods.map(p => `
+          <tr${AppState.editingProdId === p.id ? ' style="background: var(--amber-tint);"' : ''}>
+            <td><strong>${p.name}</strong></td>
+            <td><span class="badge">${p.region}</span></td>
+            <td>${p.cultivar}</td>
+            <td>${p.spec}</td>
+            <td class="num">${p.score} 分</td>
+            <td class="num">${p.altitude} m</td>
+            <td class="num"><strong>NT$ ${p.price.toLocaleString()}</strong></td>
+            <td class="num">${p.stock} 罐</td>
+            <td class="num">${p.soldCount} 罐</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" data-editprod="${p.id}">編輯</button>
+              <button class="btn btn-sm" data-restock="${p.id}">＋10 補貨</button>
+              <button class="btn btn-sm btn-danger-soft" data-delprod="${p.id}">下架</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  </div>`;
+
+  tableHost.querySelectorAll('[data-editprod]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      enterEditProduct(btn.dataset.editprod);
+    });
+  });
+
+  tableHost.querySelectorAll('[data-restock]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const prodId = btn.dataset.restock;
+      AppState.bst.updateProductById(prodId, (prod) => { prod.stock += 10; });
+      if (AppState.editingProdId === prodId) {
+        const refreshed = AppState.bst.searchById(prodId);
+        if (refreshed) document.getElementById('prodNewStock').value = refreshed.stock;
+      }
+      renderAdminTab();
+      renderShopProducts();
+      renderCartAndCalc();
+      showToast('✓ 已補充 10 罐庫存');
+    });
+  });
+
+  tableHost.querySelectorAll('[data-delprod]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const prodId = btn.dataset.delprod;
+      const target = AppState.bst.searchById(prodId);
+      AppState.bst.deleteById(prodId);
+      AppState.cart = AppState.cart.filter(c => c.prodId !== prodId);
+      if (AppState.editingProdId === prodId) resetAdminForm();
+      renderAdminTab();
+      renderShopProducts();
+      renderCartAndCalc();
+      renderHeroCan();
+      renderRankTab();
+      renderReportTab();
+      showToast(`已下架茶品「${target?.name || prodId}」`);
+    });
+  });
+}
+
+/**
+ * 頁面 4：茶廠出貨調度渲染（排程模式切換選單，單一訂單池同步防重複）
+ */
+function removeOrderEverywhere(orderId) {
+  AppState.queue.removeByOrderId(orderId);
+  AppState.heap.removeByOrderId(orderId);
+}
+
+function renderDispatchTab() {
+  const isSmart = AppState.dispatchMode === 'smart';
+  const currentList = isSmart ? AppState.heap.getSortedSnapshot() : AppState.queue.items;
+  const rushCount = currentList.filter(o => o.orderType === 'rush').length;
+
+  document.getElementById('dispPendingVal').textContent = `${currentList.length} 筆`;
+  document.getElementById('dispPendingSub').textContent = currentList.length ? '待安排裝箱出貨' : '目前無待處理訂單';
+  document.getElementById('dispRushPendingVal').textContent = `${rushCount} 筆`;
+  document.getElementById('dispDoneVal').textContent = `${AppState.salesHistory.length} 筆`;
+  document.getElementById('dispModeVal').textContent = isSmart ? '智慧鮮度優先' : '依下單先後順序';
+  document.getElementById('dispBoardTitle').textContent = isSmart
+    ? '待出貨訂單排程看板｜智慧鮮度與急迫度優先'
+    : '待出貨訂單排程看板｜依下單先後順序';
+  document.getElementById('dispBoardSub').textContent = isSmart
+    ? `當日急件冷鏈將自動排於最前方優先安排出貨（待出 ${currentList.length} 筆）`
+    : `依照消費者結帳送出訂單之時間順序依序安排出貨（待出 ${currentList.length} 筆）`;
+
+  document.querySelectorAll('#dispModePills .filter-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.dispmode === AppState.dispatchMode);
+  });
+
+  const shipLabels = { rush: '⚡ 當日急件冷鏈', cold: '❄️ 低溫保鮮', standard: '📦 標準常溫' };
+  const host = document.getElementById('dispOrderListHost');
+  host.innerHTML = '';
+
+  if (!currentList.length) {
+    host.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:0.86rem;">目前無待出貨訂單，消費者於「線上茶行」結帳送出後將立即出現於此。</div>';
+  } else {
+    currentList.forEach((o, i) => {
+      const div = document.createElement('div');
+      div.className = `dispatch-order-card ${o.orderType === 'rush' ? 'rush' : ''} ${i === 0 ? 'next-up' : ''}`;
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">${i === 0 ? '▶ 下一筆出貨｜' : `#${i + 1} `}${o.orderId}・${o.productName}</div>
+          <div style="font-size:0.77rem;color:var(--text-muted);">主產區：${o.region}・共 ${o.qty} 罐・應收 NT$ ${o.totalPrice.toLocaleString()}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <span class="badge ${o.orderType === 'rush' ? 'danger' : (o.orderType === 'cold' ? 'amber' : '')}">${shipLabels[o.orderType] || '一般宅配'}</span>
+        </div>
+      `;
+      host.appendChild(div);
+    });
+  }
+}
+
+function dispatchOneOrder(silent = false) {
+  const isSmart = AppState.dispatchMode === 'smart';
+  const ord = isSmart ? AppState.heap.extractMax() : AppState.queue.dequeue();
+  if (!ord) {
+    if (!silent) showToast('目前沒有待出貨訂單！請先至線上茶行結帳下單。');
+    return false;
+  }
+  removeOrderEverywhere(ord.orderId);
+
+  const rec = new SaleRecord({
+    saleId: `SL-${String(AppState.saleCounter++).padStart(3, '0')}`,
+    timestamp: nowTimeStr(),
+    orderId: ord.orderId,
+    productName: ord.productName,
+    region: ord.region,
+    regionBreakdown: ord.regionBreakdown,
+    qty: ord.qty,
+    formula: ord.formula,
+    totalPrice: ord.totalPrice,
+    scheduleType: isSmart ? '智慧優先' : '依序排程',
+    orderType: ord.orderType,
+    waitTimeMin: 0
+  });
+  AppState.salesHistory.unshift(rec);
+  renderDispatchTab();
+  if (!silent) showToast(`✓ 已依「${isSmart ? '智慧優先' : '依序排程'}」出貨「${ord.orderId}」，成交紀錄已寫入帳本！`);
+  return true;
+}
+
+/**
+ * 頁面 5：營運報表與歷史帳本渲染
+ */
+function svgEl(tag, attrs = {}, text = '') {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== '') el.textContent = text;
+  return el;
+}
+
+function getFilteredSales() {
+  const r = document.getElementById('histFilterRegion').value;
+  const t = document.getElementById('histFilterType').value;
+  const kw = document.getElementById('histFilterKeyword').value.trim().toLowerCase();
+  return AppState.salesHistory.filter(s => {
+    if (r !== 'ALL' && s.region !== r) return false;
+    if (t !== 'ALL' && s.orderType !== t) return false;
+    if (kw && !(s.productName.toLowerCase().includes(kw) || s.orderId.toLowerCase().includes(kw))) return false;
+    return true;
+  });
+}
+
+function renderReportCharts() {
+  const donutHost = document.getElementById('repDonutHost');
+  const regions = ['舞鶴', '赤科山', '六十石山', '光復'];
+  const colors = { '舞鶴': '#9E3E24', '赤科山': '#6D492F', '六十石山': '#274C3E', '光復': '#C89B54' };
+  const totals = {};
+  regions.forEach(r => totals[r] = 0);
+  AppState.salesHistory.forEach(s => {
+    if (s.regionBreakdown) {
+      for (const [reg, amt] of Object.entries(s.regionBreakdown)) {
+        totals[reg] = (totals[reg] || 0) + amt;
+      }
+    } else {
+      totals[s.region] = (totals[s.region] || 0) + s.totalPrice;
+    }
+  });
+  const grandTotal = regions.reduce((sum, r) => sum + totals[r], 0);
+  document.getElementById('repDonutTotalPill').textContent = `NT$ ${Math.round(grandTotal).toLocaleString()}`;
+
+  const svg = svgEl('svg', { viewBox: '0 0 220 220', style: 'width:205px;height:205px;flex-shrink:0;' });
+  const cx = 110, cy = 110, radius = 76, circ = 2 * Math.PI * radius;
+  let offset = 0;
+
+  if (grandTotal <= 0) {
+    svg.appendChild(svgEl('circle', { cx, cy, r: radius, fill: 'none', stroke: '#E8E3D9', 'stroke-width': 28 }));
+  } else {
+    for (const r of regions) {
+      const val = totals[r];
+      if (val <= 0) continue;
+      const segLen = (val / grandTotal) * circ;
+      svg.appendChild(svgEl('circle', {
+        cx, cy, r: radius, fill: 'none', stroke: colors[r], 'stroke-width': 28,
+        'stroke-dasharray': `${segLen} ${circ}`, 'stroke-dashoffset': -offset,
+        transform: `rotate(-90 ${cx} ${cy})`
+      }));
+      offset += segLen;
+    }
+  }
+  svg.appendChild(svgEl('text', { x: cx, y: cy - 6, 'text-anchor': 'middle', 'font-size': 11, fill: '#626964' }, '累計總營收'));
+  svg.appendChild(svgEl('text', { x: cx, y: cy + 16, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#1F2421' }, `$${Math.round(grandTotal).toLocaleString()}`));
+
+  const legend = document.createElement('div');
+  legend.style.cssText = 'display:flex;flex-direction:column;gap:9px;min-width:200px;font-size:0.84rem;';
+  regions.forEach(r => {
+    const val = totals[r];
+    const pct = grandTotal ? Math.round((val / grandTotal) * 1000) / 10 : 0;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:14px;';
+    row.innerHTML = `<span style="display:inline-flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;border-radius:3px;background:${colors[r]};display:inline-block;"></span>${r}茶區</span>
+      <span class="num"><strong>${pct}%</strong> ($${Math.round(val).toLocaleString()})</span>`;
+    legend.appendChild(row);
+  });
+  donutHost.innerHTML = '';
+  donutHost.appendChild(svg);
+  donutHost.appendChild(legend);
+
+  const barHost = document.getElementById('repBarHost');
+  const shipMeta = [
+    { key: 'standard', label: '📦 標準常溫', color: '#274C3E' },
+    { key: 'cold', label: '❄️ 低溫保鮮', color: '#346960' },
+    { key: 'rush', label: '⚡ 急件冷鏈', color: '#B86B2B' }
+  ];
+  const counts = {};
+  const revs = {};
+  shipMeta.forEach(m => { counts[m.key] = 0; revs[m.key] = 0; });
+  AppState.salesHistory.forEach(s => {
+    const k = counts[s.orderType] !== undefined ? s.orderType : 'standard';
+    counts[k] += 1;
+    revs[k] += s.totalPrice;
+  });
+
+  document.getElementById('repBarSavingsPill').textContent = AppState.salesHistory.length
+    ? `合計 ${AppState.salesHistory.length} 筆出貨`
+    : '尚無出貨資料';
+
+  const maxCnt = Math.max(1, ...Object.values(counts));
+  const bSvg = svgEl('svg', { viewBox: '0 0 460 220', style: 'width:100%;max-width:460px;height:auto;display:block;margin:0 auto;' });
+  const baseY = 172, maxH = 114;
+  bSvg.appendChild(svgEl('line', { x1: 38, y1: baseY, x2: 430, y2: baseY, stroke: '#D3CBB9', 'stroke-width': 1.5 }));
+
+  shipMeta.forEach((m, i) => {
+    const x = 76 + i * 124;
+    const cnt = counts[m.key];
+    const barH = cnt > 0 ? Math.max(10, (cnt / maxCnt) * maxH) : 4;
+    bSvg.appendChild(svgEl('rect', { x, y: baseY - barH, width: 52, height: barH, rx: 6, fill: cnt > 0 ? m.color : '#E8E3D9' }));
+    bSvg.appendChild(svgEl('text', { x: x + 26, y: baseY - barH - 8, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#1F2421' }, `${cnt} 筆`));
+    bSvg.appendChild(svgEl('text', { x: x + 26, y: baseY + 18, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: '#1F2421' }, m.label));
+    bSvg.appendChild(svgEl('text', { x: x + 26, y: baseY + 34, 'text-anchor': 'middle', 'font-size': 10, fill: '#626964' }, `$${Math.round(revs[m.key]).toLocaleString()}`));
+  });
+
+  barHost.innerHTML = '';
+  barHost.appendChild(bSvg);
+}
+
+function renderReportTab() {
+  const prods = AppState.bst.inorder();
+  document.getElementById('repKpiProducts').textContent = `${prods.length} 款`;
+  document.getElementById('repKpiRange').textContent = prods.length
+    ? `NT$ ${prods[0].price.toLocaleString()} – ${prods[prods.length - 1].price.toLocaleString()}`
+    : '尚未上架茶品';
+
+  const totalRev = AppState.salesHistory.reduce((s, r) => s + r.totalPrice, 0);
+  document.getElementById('repKpiRevenue').textContent = `NT$ ${Math.round(totalRev).toLocaleString()}`;
+  document.getElementById('repKpiSalesCnt').textContent = `共 ${AppState.salesHistory.length} 筆交易出貨紀錄`;
+  document.getElementById('repKpiPending').textContent = `${AppState.queue.size()} 筆`;
+
+  const topProd = [...prods].sort((a, b) => b.score - a.score)[0];
+  document.getElementById('repKpiChamp').textContent = topProd ? topProd.name : '尚未上架';
+  document.getElementById('repKpiChampSub').textContent = topProd ? `${topProd.region}・${topProd.score} 分` : '請至茶品管理新增';
+
+  renderReportCharts();
+
+  const sales = getFilteredSales();
+  document.getElementById('histCountPill').textContent = `顯示 ${sales.length} 筆交易`;
+  const sBody = document.getElementById('histSalesBody');
+  sBody.innerHTML = '';
+  const shipBadge = { rush: '<span class="badge danger">⚡ 急件冷鏈</span>', cold: '<span class="badge amber">❄️ 低溫宅配</span>', standard: '<span class="badge">📦 標準常溫</span>' };
+
+  if (!sales.length) {
+    sBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:22px;">尚無交易出貨明細紀錄，完成結帳與出貨調度後將自動記帳於此。</td></tr>';
+  } else {
+    sales.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="num">${s.timestamp}</td>
+        <td class="num">${s.orderId}</td>
+        <td><strong>${s.productName}</strong></td>
+        <td><span class="badge">${s.region}</span></td>
+        <td class="num">${s.qty}</td>
+        <td class="num"><strong>NT$ ${s.totalPrice.toLocaleString()}</strong></td>
+        <td>${s.scheduleType}</td>
+        <td>${shipBadge[s.orderType] || '<span class="badge">一般</span>'}</td>
+      `;
+      sBody.appendChild(tr);
+    });
+  }
+}
+
+function triggerDownload(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function openCartDrawer() {
+  document.getElementById('cartBackdrop').classList.add('open');
+  document.getElementById('checkoutPanel').classList.add('open');
+}
+
+function closeCartDrawer() {
+  document.getElementById('cartBackdrop').classList.remove('open');
+  document.getElementById('checkoutPanel').classList.remove('open');
+}
+
+/**
+ * 事件綁定
+ */
+function bindEvents() {
+  document.getElementById('brandHomeBtn').onclick = () => switchTab('tab-shop');
+  document.getElementById('heroGoAdminBtn').onclick = () => switchTab('tab-admin');
+  document.getElementById('shopGoAdminShortcut').onclick = () => switchTab('tab-admin');
+  document.getElementById('navBagPill').onclick = () => {
+    const isOpen = document.getElementById('checkoutPanel').classList.contains('open');
+    if (isOpen) closeCartDrawer();
+    else openCartDrawer();
+  };
+  document.getElementById('btnCloseCart').onclick = closeCartDrawer;
+  document.getElementById('cartBackdrop').onclick = closeCartDrawer;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCartDrawer();
+  });
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // 線上茶行統一篩選與排序事件
+  document.querySelectorAll('#shopRegionPills .filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#shopRegionPills .filter-pill').forEach(x => x.classList.remove('active'));
+      pill.classList.add('active');
+      AppState.shopRegionFilter = pill.dataset.region;
+      renderShopProducts();
+    });
+  });
+
+  document.getElementById('shopVarietyFilter').addEventListener('change', (e) => {
+    AppState.shopVarietyFilter = e.target.value;
+    renderShopProducts();
+  });
+
+  document.getElementById('shopSortSelect').addEventListener('change', (e) => {
+    AppState.shopSortBy = e.target.value;
+    renderShopProducts();
+  });
+
+  ['shopRangeMin', 'shopRangeMax', 'shopSearchInput'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderShopProducts);
+  });
+
+  document.getElementById('shopBtnClearFilters').addEventListener('click', () => {
+    AppState.shopRegionFilter = 'ALL';
+    AppState.shopVarietyFilter = 'ALL';
+    AppState.shopSortBy = 'priceAsc';
+    document.getElementById('shopVarietyFilter').value = 'ALL';
+    document.getElementById('shopSortSelect').value = 'priceAsc';
+    document.getElementById('shopRangeMin').value = '';
+    document.getElementById('shopRangeMax').value = '';
+    document.getElementById('shopSearchInput').value = '';
+    document.querySelectorAll('#shopRegionPills .filter-pill').forEach(x => x.classList.toggle('active', x.dataset.region === 'ALL'));
+    renderShopProducts();
+  });
+
+  // 購物車控制
+  document.getElementById('btnClearCart').addEventListener('click', () => {
+    AppState.cart = [];
+    renderCartAndCalc();
+    renderShopProducts();
+  });
+
+  document.querySelectorAll('.ship-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ship-opt').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      AppState.cartShipType = btn.dataset.shiptype;
+      renderCartAndCalc();
+    });
+  });
+
+  document.querySelectorAll('.promo-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      document.querySelectorAll('.promo-opt').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      AppState.cartPromoKey = btn.dataset.promo;
+      AppState.cartFormula = btn.dataset.expr;
+      AppState.cartPromoLabel = btn.dataset.label;
+      renderCartAndCalc();
+    });
+  });
+
+  document.getElementById('btnApplyPromoCode').addEventListener('click', () => {
+    const code = document.getElementById('cartPromoCodeInput').value.trim().toUpperCase();
+    const codeTable = {
+      'TEA90': { expr: '(S * 0.9) + F', label: 'VIP 折扣碼 TEA90（9 折）' },
+      'HUALIEN9': { expr: '(S * 0.9) + F', label: '花東茶友專屬碼（9 折）' },
+      'TK888': { expr: '(S * 0.1) + F', label: '隱藏兌換券 TK888（1 折）' }
+    };
+    if (!codeTable[code]) {
+      showToast('⚠ 查無此折扣碼（目前有效代碼：TEA90 或 HUALIEN9）');
+      return;
+    }
+    AppState.cartPromoKey = 'code';
+    AppState.cartFormula = codeTable[code].expr;
+    AppState.cartPromoLabel = codeTable[code].label;
+    document.querySelectorAll('.promo-opt').forEach(x => x.classList.remove('active'));
+    renderCartAndCalc();
+    showToast(`✓ 已套用「${codeTable[code].label}」`);
+  });
+
+  // 送出訂單：扣庫存、計算跨產區銷售占比分攤、清空購物車
+  document.getElementById('btnSubmitOrder').addEventListener('click', () => {
+    renderCartAndCalc();
+    if (!AppState.cart.length) return;
+
+    const itemSummaries = [];
+    const regionRawTotals = {};
+    let rawSum = 0;
+    let totalQty = 0;
+
+    for (const c of AppState.cart) {
+      const prod = AppState.bst.searchById(c.prodId);
+      if (!prod || prod.stock < c.qty) {
+        showToast(`⚠ 「${prod?.name || '商品'}」庫存不足，請調整數量！`);
+        renderCartAndCalc();
+        return;
+      }
+      totalQty += c.qty;
+      const itemSub = prod.price * c.qty;
+      rawSum += itemSub;
+      itemSummaries.push(`${prod.name}×${c.qty}`);
+      regionRawTotals[prod.region] = (regionRawTotals[prod.region] || 0) + itemSub;
+    }
+
+    // 實際扣除庫存與累計銷量
+    for (const c of AppState.cart) {
+      AppState.bst.updateProductById(c.prodId, (prod) => {
+        prod.stock -= c.qty;
+        prod.soldCount += c.qty;
+      });
+    }
+
+    // 按各產區原價占比精準分攤成交總價（確保總和嚴格等於 cartFinalTotal）
+    const regionBreakdown = {};
+    const entries = Object.entries(regionRawTotals).sort((a, b) => b[1] - a[1]);
+    let allocated = 0;
+    entries.forEach(([reg, val], idx) => {
+      if (idx === entries.length - 1) {
+        regionBreakdown[reg] = Math.max(0, AppState.cartFinalTotal - allocated);
+      } else {
+        const share = rawSum > 0 ? Math.round((val / rawSum) * AppState.cartFinalTotal) : 0;
+        regionBreakdown[reg] = share;
+        allocated += share;
+      }
+    });
+
+    const mainRegion = entries[0][0];
+    const shipType = AppState.cartShipType;
+    const priorityBase = shipType === 'rush' ? 88 : (shipType === 'cold' ? 56 : 25);
+    const priority = Math.min(99, priorityBase + Math.min(11, Math.floor(AppState.cartFinalTotal / 1000)));
+
+    const newOrder = new TeaOrder({
+      orderId: `ORD-${AppState.orderSeqCounter++}`,
+      productName: itemSummaries.join('、'),
+      region: mainRegion,
+      regionBreakdown,
+      qty: totalQty,
+      formula: AppState.cartFormula,
+      totalPrice: AppState.cartFinalTotal,
+      orderType: shipType,
+      priority,
+      factory: mainRegion,
+      processMin: 0,
+      seq: AppState.orderSeqCounter
+    });
+
+    AppState.queue.enqueue(newOrder);
+    AppState.heap.insertSilent(newOrder);
+
+    AppState.cart = [];
+    renderCartAndCalc();
+    renderShopProducts();
+    renderDispatchTab();
+    closeCartDrawer();
+    showToast(`✓ 訂單「${newOrder.orderId}」（NT$ ${newOrder.totalPrice.toLocaleString()}）已成立並送入出貨調度！`, '查看出貨調度', () => switchTab('tab-dispatch'));
+  });
+
+  // ===== 頁面 2：好茶排行 =====
+  document.querySelectorAll('#rankRegionToggles .filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const reg = pill.dataset.region;
+      if (AppState.rankSelectedRegions.has(reg)) {
+        AppState.rankSelectedRegions.delete(reg);
+        pill.classList.remove('active');
+        pill.textContent = reg;
+      } else {
+        AppState.rankSelectedRegions.add(reg);
+        pill.classList.add('active');
+        pill.textContent = `✓ ${reg}`;
+      }
+      renderRankTab();
+    });
+  });
+  document.getElementById('rankVarietySelect').addEventListener('change', renderRankTab);
+  document.getElementById('rankMaxPrice').addEventListener('input', renderRankTab);
+  document.getElementById('rankCriterion').addEventListener('change', renderRankTab);
+  document.getElementById('rankBtnApply').addEventListener('click', renderRankTab);
+
+  // ===== 頁面 3：茶品管理後台 =====
+  document.getElementById('prodNewVariety').addEventListener('change', (e) => {
+    const isNew = e.target.value === '__NEW__';
+    toggleInlineVarietyBox(isNew);
+    if (isNew) document.getElementById('varNewName').focus();
+  });
+
+  document.getElementById('btnCancelEdit').addEventListener('click', () => {
+    resetAdminForm();
+    renderAdminTab();
+  });
+  document.getElementById('btnCancelEditTop').addEventListener('click', () => {
+    resetAdminForm();
+    renderAdminTab();
+  });
+
+  document.getElementById('btnAddVariety').addEventListener('click', () => {
+    const name = document.getElementById('varNewName').value.trim();
+    if (!name) {
+      showToast('⚠ 請輸入茶葉品種名稱');
+      return;
+    }
+    if (AppState.varieties.some(v => v.name === name)) {
+      showToast(`⚠ 品種「${name}」已存在！`);
+      return;
+    }
+    const vObj = ensureVarietyFromInline();
+    if (!vObj) return;
+    renderAdminTab();
+    document.getElementById('prodNewVariety').value = vObj.name;
+    showToast(`✓ 已新增茶葉品種「${vObj.name}」，並同步至所有選單！`);
+  });
+
+  document.getElementById('btnAddProduct').addEventListener('click', () => {
+    const isEditing = Boolean(AppState.editingProdId);
+    const name = document.getElementById('prodNewName').value.trim();
+    const region = document.getElementById('prodNewRegion').value;
+    let cultivar = document.getElementById('prodNewVariety').value;
+    const price = Math.max(50, Number(document.getElementById('prodNewPrice').value) || 0);
+    const rawStock = Number(document.getElementById('prodNewStock').value);
+    const stock = isEditing
+      ? Math.max(0, Number.isNaN(rawStock) ? 0 : rawStock)
+      : Math.max(1, Number.isNaN(rawStock) ? 20 : rawStock);
+    const score = Math.max(50, Math.min(100, Number(document.getElementById('prodNewScore').value) || 90));
+    const altitude = Math.max(10, Number(document.getElementById('prodNewAltitude').value) || 400);
+    const spec = document.getElementById('prodNewSpec').value.trim() || '150g 藏香鐵罐';
+    const desc = document.getElementById('prodNewDesc').value.trim();
+
+    if (!name) {
+      showToast('⚠ 請輸入茶品名稱');
+      return;
+    }
+    if (price <= 0) {
+      showToast('⚠ 請輸入有效的銷售單價');
+      return;
+    }
+
+    if (cultivar === '__NEW__') {
+      const created = ensureVarietyFromInline();
+      if (!created) return;
+      cultivar = created.name;
+    }
+
+    const vObj = AppState.varieties.find(v => v.name === cultivar);
+
+    if (isEditing) {
+      const editingId = AppState.editingProdId;
+      const prev = AppState.bst.searchById(editingId);
+      if (!prev) {
+        resetAdminForm();
+        renderAdminTab();
+        showToast('⚠ 找不到欲編輯的茶品，可能已被下架');
+        return;
+      }
+      const updatedProd = new TeaProduct({
+        id: prev.id,
+        sku: `HL-${String(price).padStart(4, '0')}`,
+        name,
+        region,
+        cultivar,
+        price,
+        score,
+        stock,
+        altitude,
+        spec,
+        soldCount: prev.soldCount,
+        color: vObj?.color || prev.color || '',
+        desc
+      });
+      const res = AppState.bst.replaceProductById(editingId, updatedProd);
+      if (!res.ok) {
+        showToast('⚠ 儲存變更失敗，請確認商品資料');
+        return;
+      }
+      resetAdminForm();
+      renderAdminTab();
+      renderShopProducts();
+      renderCartAndCalc();
+      renderHeroCan();
+      renderRankTab();
+      renderReportTab();
+      showToast(`✓ 已儲存「${name}」變更！`);
+      return;
+    }
+
+    const prod = new TeaProduct({
+      id: `P-${AppState.prodCounter++}`,
+      sku: `HL-${String(price).padStart(4, '0')}`,
+      name,
+      region,
+      cultivar,
+      price,
+      score,
+      stock,
+      altitude,
+      spec,
+      color: vObj?.color || '',
+      desc
+    });
+
+    const res = AppState.bst.insertWithSteps(prod);
+    if (!res.ok) {
+      showToast('⚠ 上架失敗，請確認商品資料是否重複');
+      return;
+    }
+
+    resetAdminForm();
+    document.getElementById('prodNewPrice').value = price + 100;
+    renderAdminTab();
+    renderShopProducts();
+    renderHeroCan();
+    renderRankTab();
+    renderReportTab();
+    showToast(`✓ 已上架「${name}（${cultivar}・NT$ ${price.toLocaleString()}）」！`, '前往線上茶行', () => switchTab('tab-shop'));
+  });
+
+  // ===== 頁面 4：出貨調度 =====
+  document.querySelectorAll('#dispModePills .filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      AppState.dispatchMode = btn.dataset.dispmode;
+      renderDispatchTab();
+    });
+  });
+
+  document.getElementById('dispBtnOne').addEventListener('click', () => dispatchOneOrder(false));
+  document.getElementById('dispBtnAll').addEventListener('click', () => {
+    let cnt = 0;
+    while (dispatchOneOrder(true)) cnt++;
+    if (cnt > 0) showToast(`⏩ 已完成 ${cnt} 筆出貨調度並登錄帳本！`, '查看營運報表', () => switchTab('tab-report'));
+    else showToast('目前沒有待出貨訂單！');
+  });
+
+  // ===== 頁面 5：報表篩選與匯出 =====
+  ['histFilterRegion', 'histFilterType', 'histFilterKeyword'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderReportTab);
+    document.getElementById(id).addEventListener('change', renderReportTab);
+  });
+
+  document.getElementById('repBtnExportCSV').addEventListener('click', () => {
+    const filtered = getFilteredSales();
+    const headers = ['成交時間', '訂單編號', '購買茶品明細', '主產區', '總罐數', '成交總價', '排程模式', '配送方式'];
+    const rows = filtered.map(s => [s.timestamp, s.orderId, s.productName, s.region, s.qty, s.totalPrice, s.scheduleType, s.orderType]);
+    const csv = buildCSVContent(headers, rows);
+    triggerDownload('花東茶韻_交易出貨帳本.csv', csv, 'text/csv;charset=utf-8;');
+    showToast(`📥 已匯出 ${filtered.length} 筆交易明細 CSV（Excel 開啟不亂碼）`);
+  });
+
+  document.getElementById('repBtnExportJSON').addEventListener('click', () => {
+    const payload = { exportedAt: new Date().toISOString(), varieties: AppState.varieties, salesHistory: getFilteredSales() };
+    triggerDownload('花東茶韻_營運報表.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8;');
+    showToast('📥 已匯出完整營運報表 JSON！');
+  });
+}
+
+function renderAll() {
+  syncVarietySelects();
+  renderHeroCan();
+  renderShopProducts();
+  renderCartAndCalc();
+  renderRankTab();
+  renderAdminTab();
+  renderDispatchTab();
+  renderReportTab();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  bindEvents();
+  renderAll();
+});
+  </script>
+</body>
+</html>
