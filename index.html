@@ -644,8 +644,7 @@
       top: 10px;
       right: 10px;
       z-index: 2;
-      background: rgba(18, 24, 21, 0.76);
-      backdrop-filter: blur(6px);
+      background: rgba(18, 24, 21, 0.84);
       border: 1px solid rgba(200, 155, 84, 0.42);
       color: var(--gold-soft);
       font-size: 0.72rem;
@@ -662,8 +661,7 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(18, 24, 21, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(18, 24, 21, 0.82);
       color: #F8F6F1;
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
@@ -685,14 +683,14 @@
     .cart-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(21, 23, 22, 0.52);
+      background: rgba(14, 17, 15, 0.68);
       z-index: 70;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.24s ease;
-      backdrop-filter: blur(2px);
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
-    .cart-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .cart-drawer {
       position: fixed;
       top: 0;
@@ -700,15 +698,20 @@
       width: min(440px, 100vw);
       height: 100vh;
       background: var(--surface);
-      border-left: 1px solid var(--border-strong);
-      box-shadow: -12px 0 36px rgba(21, 23, 22, 0.22);
+      border-left: none;
+      box-shadow: -14px 0 38px rgba(10, 12, 11, 0.36);
       z-index: 80;
       display: flex;
       flex-direction: column;
+      visibility: hidden;
+      will-change: transform;
       transform: translateX(100%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
     }
-    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
     .checkout-head {
       background: var(--obsidian);
       color: #FFFFFF;
@@ -1962,7 +1965,7 @@ function buildCanisterVisualHTML(product) {
   const nameCls = nameStr.length <= 4 ? ' is-short' : (nameStr.length >= 8 ? ' is-long' : '');
   const extraBorder = product.photoKey === 'obsidian_gold' ? 'border-top-color:#E7C98A;border-bottom-color:#E7C98A;' : '';
   return `<div class="product-visual-stage">
-    <img src="${MASTER_CANISTER_PHOTO}" alt="${escapeHtml(nameStr)}" loading="lazy" />
+    <img src="${MASTER_CANISTER_PHOTO}" alt="${escapeHtml(nameStr)}" />
     <div class="canister-seal" aria-hidden="true">花蓮</div>
     <div class="canister-label" style="background-color:${resolveCanisterLabelColor(product)};${extraBorder}" aria-hidden="true">
       <div class="canister-label-region">${escapeHtml(REGION_TAGS[product.region] || REGION_TAGS['舞鶴'])}</div>
@@ -2058,8 +2061,31 @@ function addToCartById(prodId) {
     AppState.cart.push({ prodId: prod.id, qty: 1 });
   }
   renderCartAndCalc();
-  renderShopProducts();
+  syncShopCartButtons();
   showToast(`已將「${prod.name}」加入購物車`, '開啟購物車', openCartDrawer, 'ok');
+}
+
+function shopBuyBtnLabel(stock, inCart) {
+  if (stock <= 0) return '已售完';
+  if (inCart >= stock) return `已達上限(${inCart})`;
+  return inCart > 0 ? `＋ 再加一罐(${inCart})` : '＋ 加入購物車';
+}
+
+function syncShopCartButtons() {
+  document.querySelectorAll('#shopProductGrid .product-card').forEach(card => {
+    const btn = card.querySelector('[data-shop-buy]');
+    if (!btn) return;
+    const p = AppState.bst.searchById(btn.dataset.shopBuy);
+    if (!p) return;
+    const inCart = AppState.cart.find(c => c.prodId === p.id)?.qty || 0;
+    const out = p.stock <= 0;
+    btn.disabled = out;
+    btn.className = `btn btn-sm ${out ? '' : 'btn-brand'}`;
+    btn.textContent = shopBuyBtnLabel(p.stock, inCart);
+    btn.onclick = out ? null : () => addToCartById(p.id);
+    const sub = card.querySelector('.product-submeta');
+    if (sub) sub.textContent = `${p.cultivar}・${p.spec}・庫存 ${p.stock} 罐`;
+  });
 }
 
 function getFilteredShopProducts() {
@@ -2114,7 +2140,6 @@ function renderShopProducts() {
   list.forEach(p => {
     const inCart = AppState.cart.find(c => c.prodId === p.id)?.qty || 0;
     const out = p.stock <= 0;
-    const btnText = out ? '已售完' : (inCart >= p.stock ? `已達上限(${inCart})` : (inCart > 0 ? `＋ 再加一罐(${inCart})` : '＋ 加入購物車'));
     const card = document.createElement('div');
     card.className = 'product-card';
     card.innerHTML = `
@@ -2129,7 +2154,7 @@ function renderShopProducts() {
         <div class="product-meta">${p.desc}</div>
         <div class="product-footer">
           <div class="product-price num">NT$ ${p.price.toLocaleString()}</div>
-          <button class="btn btn-sm ${out ? '' : 'btn-brand'}" ${out ? 'disabled' : ''}>${btnText}</button>
+          <button class="btn btn-sm ${out ? '' : 'btn-brand'}" data-shop-buy="${p.id}" ${out ? 'disabled' : ''}>${shopBuyBtnLabel(p.stock, inCart)}</button>
         </div>
       </div>`;
     if (!out) card.querySelector('button').onclick = () => addToCartById(p.id);
@@ -2170,7 +2195,7 @@ function renderCartAndCalc() {
       if (delta === 0 || (entry && entry.qty + delta <= 0)) AppState.cart = AppState.cart.filter(c => c.prodId !== prodId);
       else if (entry) entry.qty += delta;
       renderCartAndCalc();
-      renderShopProducts();
+      syncShopCartButtons();
     };
     validItems.forEach(({ product, qty }) => {
       const row = document.createElement('div');
@@ -2639,7 +2664,7 @@ function bindEvents() {
   };
 
   // 購物車與結帳
-  $('btnClearCart').onclick = () => { AppState.cart = []; renderCartAndCalc(); renderShopProducts(); };
+  $('btnClearCart').onclick = () => { AppState.cart = []; renderCartAndCalc(); syncShopCartButtons(); };
   document.querySelectorAll('.ship-opt').forEach(btn => btn.onclick = () => {
     document.querySelectorAll('.ship-opt').forEach(x => x.classList.remove('active'));
     btn.classList.add('active');
@@ -2719,7 +2744,7 @@ function bindEvents() {
     AppState.queue.enqueue(newOrder);
     AppState.heap.insert(newOrder);
     AppState.cart = [];
-    renderCartAndCalc(); renderShopProducts(); renderDispatchTab(); closeCartDrawer();
+    renderCartAndCalc(); syncShopCartButtons(); renderDispatchTab(); closeCartDrawer();
     showToast(`訂單「${newOrder.orderId}」（NT$ ${newOrder.totalPrice.toLocaleString()}）已成立並送入出貨調度！`, '查看出貨調度', () => switchTab('tab-dispatch'), 'ok');
   };
 
