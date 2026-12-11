@@ -1266,24 +1266,6 @@
               <input id="prodNewSpec" class="input" type="text" value="150g 藏香鐵罐" />
             </div>
             <div class="field">
-              <label for="prodNewPhotoKey">罐身標籤色系（自動區隔不撞色）</label>
-              <select id="prodNewPhotoKey" class="select">
-                <option value="auto">自動配色（依茶品與品種不重複）</option>
-                <option value="crimson">緋紅蜜香（舞鶴經典紅）</option>
-                <option value="burgundy">醇釀酒紅（紅玉／冷泡系）</option>
-                <option value="amber">琥珀古銅（高山金獎系）</option>
-                <option value="sage">初夏松翠（清香入門系）</option>
-                <option value="teal">青瓷金萱（奶香金萱系）</option>
-                <option value="espresso">窯焙胡桃（炭焙熟香系）</option>
-                <option value="forest">柚花墨綠（青心花香系）</option>
-                <option value="obsidian_gold">曜石燙金（茶王限量系）</option>
-                <option value="indigo">縱谷藏青（限定典藏藍）</option>
-                <option value="plum">紫芽絳紫（紫芽特色系）</option>
-                <option value="olive">雲霧橄欖（山林青韻系）</option>
-                <option value="slate_teal">海岸藍釉（海風冷韻系）</option>
-              </select>
-            </div>
-            <div class="field full">
               <label for="prodNewDesc">商品風味簡介</label>
               <input id="prodNewDesc" class="input" type="text" placeholder="例：小綠葉蟬天然著涎，入口琥珀蜜糖香回甘生津" />
             </div>
@@ -2379,7 +2361,7 @@ function resetAdminForm() {
   Object.entries({
     prodNewName: '', prodNewRegion: '舞鶴', prodNewVariety: AppState.varieties[0]?.name || '',
     prodNewPrice: 1280, prodNewStock: 25, prodNewScore: 94, prodNewAltitude: 450,
-    prodNewSpec: '150g 藏香鐵罐', prodNewPhotoKey: 'auto', prodNewDesc: '', varNewName: '', varNewNote: ''
+    prodNewSpec: '150g 藏香鐵罐', prodNewDesc: '', varNewName: '', varNewNote: ''
   }).forEach(([id, val]) => { $(id).value = val; });
   toggleInlineVarietyBox(false);
 }
@@ -2393,7 +2375,7 @@ function enterEditProduct(prodId) {
   Object.entries({
     prodNewName: prod.name, prodNewRegion: prod.region, prodNewVariety: varietyVal,
     prodNewPrice: prod.price, prodNewStock: prod.stock, prodNewScore: prod.score,
-    prodNewAltitude: prod.altitude, prodNewSpec: prod.spec, prodNewPhotoKey: prod.photoKey || 'auto', prodNewDesc: prod.desc || ''
+    prodNewAltitude: prod.altitude, prodNewSpec: prod.spec, prodNewDesc: prod.desc || ''
   }).forEach(([id, val]) => { $(id).value = val; });
   toggleInlineVarietyBox(false);
 
@@ -2826,14 +2808,13 @@ function bindEvents() {
       score: Math.max(50, Math.min(100, Number($('prodNewScore').value) || 90)),
       altitude: Math.max(10, Number($('prodNewAltitude').value) || 400),
       spec: $('prodNewSpec').value.trim() || '150g 藏香鐵罐',
-      photoKey: $('prodNewPhotoKey').value || 'auto',
       desc: $('prodNewDesc').value.trim()
     };
 
     if (isEditing) {
       const prev = AppState.bst.searchById(AppState.editingProdId);
       if (!prev) { resetAdminForm(); renderAdminTab(); return showToast('找不到欲編輯的茶品，可能已被下架', null, null, 'warn'); }
-      const updated = new TeaProduct({ ...baseData, id: prev.id, soldCount: prev.soldCount, color: vObj?.color || prev.color || '' });
+      const updated = new TeaProduct({ ...baseData, id: prev.id, soldCount: prev.soldCount, photoKey: prev.photoKey || 'auto', color: vObj?.color || prev.color || '' });
       if (!AppState.bst.replaceProductById(prev.id, updated).ok) return showToast('儲存變更失敗，請確認商品資料', null, null, 'warn');
       resetAdminForm(); syncCatalogViews(true);
       return showToast(`已儲存「${name}」變更！`, null, null, 'ok');
