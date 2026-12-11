@@ -2593,9 +2593,9 @@ function renderReportCharts() {
   $('repDonutHost').replaceChildren(svg, legend);
 
   const shipMeta = [
-    { key: 'standard', label: '標準常溫', color: '#274C3E' },
-    { key: 'cold', label: '低溫保鮮', color: '#346960' },
-    { key: 'rush', label: '急件冷鏈', color: '#B86B2B' }
+    { key: 'standard', label: '標準常溫', icon: 'box', color: '#274C3E' },
+    { key: 'cold', label: '低溫保鮮', icon: 'snow', color: '#346960' },
+    { key: 'rush', label: '急件冷鏈', icon: 'bolt', color: '#B86B2B' }
   ];
   const counts = { standard: 0, cold: 0, rush: 0 }, revs = { standard: 0, cold: 0, rush: 0 };
   AppState.salesHistory.forEach(s => {
@@ -2609,11 +2609,12 @@ function renderReportCharts() {
   const bSvg = svgEl('svg', { viewBox: '0 0 460 220', style: 'width:100%;max-width:460px;height:auto;display:block;margin:0 auto;' });
   bSvg.appendChild(svgEl('line', { x1: 38, y1: baseY, x2: 430, y2: baseY, stroke: '#D3CBB9', 'stroke-width': 1.5 }));
   shipMeta.forEach((m, i) => {
-    const x = 76 + i * 124, cnt = counts[m.key], h = cnt > 0 ? Math.max(10, (cnt / maxCnt) * maxH) : 4;
+    const x = 76 + i * 124, cxBar = x + 26, cnt = counts[m.key], h = cnt > 0 ? Math.max(10, (cnt / maxCnt) * maxH) : 4;
     bSvg.appendChild(svgEl('rect', { x, y: baseY - h, width: 52, height: h, rx: 6, fill: cnt > 0 ? m.color : '#E8E3D9' }));
-    bSvg.appendChild(svgEl('text', { x: x + 26, y: baseY - h - 8, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#1F2421' }, `${cnt} 筆`));
-    bSvg.appendChild(svgEl('text', { x: x + 26, y: baseY + 18, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: '#1F2421' }, m.label));
-    bSvg.appendChild(svgEl('text', { x: x + 26, y: baseY + 34, 'text-anchor': 'middle', 'font-size': 10, fill: '#626964' }, `$${Math.round(revs[m.key]).toLocaleString()}`));
+    bSvg.appendChild(svgEl('text', { x: cxBar, y: baseY - h - 8, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#1F2421' }, `${cnt} 筆`));
+    bSvg.appendChild(svgEl('image', { href: AI_ICONS[m.icon] || '', x: cxBar - 32, y: baseY + 6, width: 15, height: 15 }));
+    bSvg.appendChild(svgEl('text', { x: cxBar - 13, y: baseY + 18, 'text-anchor': 'start', 'font-size': 11.5, 'font-weight': 600, fill: '#1F2421' }, m.label));
+    bSvg.appendChild(svgEl('text', { x: cxBar, y: baseY + 34, 'text-anchor': 'middle', 'font-size': 10, fill: '#626964' }, `$${Math.round(revs[m.key]).toLocaleString()}`));
   });
   $('repBarHost').replaceChildren(bSvg);
 }
