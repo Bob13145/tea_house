@@ -213,6 +213,7 @@
       background: #FFFFFF;
       color: var(--text);
       outline: none;
+      max-width: 100%;
       transition: border-color 0.16s, box-shadow 0.16s;
     }
     .input:focus, .select:focus {
@@ -227,6 +228,7 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
       padding: 20px 22px;
+      min-width: 0;
     }
     .section-heading {
       display: flex;
@@ -918,6 +920,7 @@
       border-radius: var(--radius);
       padding: 14px 16px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
     }
     .kpi-card.amber { border-top-color: var(--amber); }
     .kpi-card.gold { border-top-color: var(--gold); }
@@ -979,14 +982,26 @@
     }
     @media (max-width: 900px) {
       .form-grid-3 { grid-template-columns: 1fr; }
+      .navbar { height: auto; flex-wrap: wrap; padding: 10px 14px 0; gap: 6px 12px; }
+      .brand-logo { flex-shrink: 0; white-space: nowrap; gap: 9px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .brand-name-zh { font-size: 1.06rem; letter-spacing: 0.1em; }
+      .brand-name-en { font-size: 0.56rem; letter-spacing: 0.16em; }
+      .nav-links { order: 3; width: 100%; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 4px; gap: 2px; justify-content: space-between; }
+      .nav-tab { padding: 11px 8px; font-size: 0.84rem; letter-spacing: 0.03em; }
+      .nav-tab.active::after { left: 6px; right: 6px; }
+      .bag-pill { padding: 6px 10px; font-size: 0.74rem; gap: 5px; }
     }
     @media (max-width: 760px) {
-      .hero-inner { grid-template-columns: 1fr; padding: 30px 18px; }
-      .hero-title { font-size: 1.8rem; }
-      .value-strip-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .top-announcement { font-size: 0.72rem; padding: 6px 10px; }
+      .hero-inner { grid-template-columns: 1fr; padding: 26px 16px; gap: 22px; }
+      .hero-title { font-size: 1.65rem; }
+      .value-strip-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 14px; gap: 12px; }
       .product-grid, .podium-grid, .two-col, .footer-inner { grid-template-columns: 1fr; }
-      .navbar { padding: 0 14px; }
-      .container { padding: 20px 16px 40px; }
+      .container { padding: 18px 14px 36px; }
+      .card { padding: 16px; }
+      .dispatch-order-card { flex-direction: column; align-items: flex-start; }
+      .toast-host { left: 12px; right: 12px; bottom: 12px; max-width: none; }
     }
   </style>
 </head>
@@ -2014,7 +2029,10 @@ function switchTab(tabId) {
 }
 
 function syncVarietySelects() {
-  const opts = AppState.varieties.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+  const opts = AppState.varieties.map(v => {
+    const safe = escapeHtml(v.name);
+    return `<option value="${safe}">${safe}</option>`;
+  }).join('');
   [['shopVarietyFilter', '<option value="ALL">全部品種</option>' + opts],
    ['rankVarietySelect', '<option value="ALL">全部品種</option>' + opts],
    ['prodNewVariety', opts + '<option value="__NEW__">＋ 新增自訂品種...</option>']].forEach(([id, html]) => {
@@ -2041,8 +2059,8 @@ function renderHeroCan() {
     <img src="${HERO_PHOTO_DATA_URI}" alt="花東茶韻花蓮蜜香紅茶典藏茶罐與熱茶湯主視覺" />
     <div class="hero-photo-caption">
       <div>
-        <div class="hero-photo-eyebrow">本月評分首選・${top.region}茶區</div>
-        <div class="hero-photo-title">${top.name}</div>
+        <div class="hero-photo-eyebrow">本月評分首選・${escapeHtml(top.region)}茶區</div>
+        <div class="hero-photo-title">${escapeHtml(top.name)}</div>
       </div>
       <span class="hero-photo-score num">${top.score ? `${top.score} 分` : '產地嚴選'}</span>
     </div>
@@ -2149,9 +2167,9 @@ function renderShopProducts() {
         ${buildCanisterVisualHTML(p)}
       </div>
       <div class="product-body">
-        <div class="product-title">${p.name}</div>
-        <div class="product-submeta">${p.cultivar}・${p.spec}・庫存 ${p.stock} 罐</div>
-        <div class="product-meta">${p.desc}</div>
+        <div class="product-title">${escapeHtml(p.name)}</div>
+        <div class="product-submeta">${escapeHtml(p.cultivar)}・${escapeHtml(p.spec)}・庫存 ${p.stock} 罐</div>
+        <div class="product-meta">${escapeHtml(p.desc)}</div>
         <div class="product-footer">
           <div class="product-price num">NT$ ${p.price.toLocaleString()}</div>
           <button class="btn btn-sm ${out ? '' : 'btn-brand'}" data-shop-buy="${p.id}" ${out ? 'disabled' : ''}>${shopBuyBtnLabel(p.stock, inCart)}</button>
@@ -2167,6 +2185,14 @@ function calcShippingFee(type, subtotal) {
   if (type === 'standard') return subtotal >= 2000 ? 0 : 100;
   if (type === 'cold') return subtotal >= 3000 ? 0 : 160;
   return 220;
+}
+
+function resetCartPromo() {
+  AppState.cartPromoKey = 'none';
+  AppState.cartFormula = 'S + F';
+  AppState.cartPromoLabel = '無優惠（原價結帳）';
+  $('cartPromoCodeInput').value = '';
+  document.querySelectorAll('.promo-opt').forEach(b => b.classList.toggle('active', b.dataset.promo === 'none'));
 }
 
 function renderCartAndCalc() {
@@ -2194,6 +2220,7 @@ function renderCartAndCalc() {
       const entry = AppState.cart.find(c => c.prodId === prodId);
       if (delta === 0 || (entry && entry.qty + delta <= 0)) AppState.cart = AppState.cart.filter(c => c.prodId !== prodId);
       else if (entry) entry.qty += delta;
+      if (!AppState.cart.length) resetCartPromo();
       renderCartAndCalc();
       syncShopCartButtons();
     };
@@ -2202,8 +2229,8 @@ function renderCartAndCalc() {
       row.className = 'cart-row';
       row.innerHTML = `
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:700;font-size:0.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${product.name}</div>
-          <div class="num" style="font-size:0.74rem;color:var(--text-muted);">${product.region}・${product.cultivar}・NT$ ${product.price.toLocaleString()}</div>
+          <div style="font-weight:700;font-size:0.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(product.name)}</div>
+          <div class="num" style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(product.region)}・${escapeHtml(product.cultivar)}・NT$ ${product.price.toLocaleString()}</div>
         </div>
         <div class="qty-stepper">
           <button type="button" data-act="minus">-</button>
@@ -2226,10 +2253,7 @@ function renderCartAndCalc() {
   $('promoHintGroup').textContent = okGroup ? '已達門檻' : (totalQty > 0 ? `差 ${5 - totalQty} 罐` : '滿5罐');
 
   if ((AppState.cartPromoKey === 'minus300' && !ok300) || (AppState.cartPromoKey === 'group80' && !okGroup)) {
-    AppState.cartPromoKey = 'none';
-    AppState.cartFormula = 'S + F';
-    AppState.cartPromoLabel = '無優惠（原價結帳）';
-    document.querySelectorAll('.promo-opt').forEach(b => b.classList.toggle('active', b.dataset.promo === 'none'));
+    resetCartPromo();
   }
 
   const shipFee = calcShippingFee(AppState.cartShipType, subtotal);
@@ -2313,8 +2337,8 @@ function renderRankTab() {
           <span class="badge ${idx === 0 ? 'amber' : ''}">${medals[idx]}</span>
           <span class="num" style="font-size:0.8rem;font-weight:700;color:var(--brand);">評分 ${p.score}｜海拔 ${p.altitude}m</span>
         </div>
-        <div style="font-family:var(--font-serif);font-size:1.12rem;font-weight:700;margin-top:4px;">${p.name}</div>
-        <div style="font-size:0.78rem;color:var(--text-muted);">${p.region}・${p.cultivar}・已售 ${p.soldCount} 罐・庫存 ${p.stock}</div>
+        <div style="font-family:var(--font-serif);font-size:1.12rem;font-weight:700;margin-top:4px;">${escapeHtml(p.name)}</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(p.region)}・${escapeHtml(p.cultivar)}・已售 ${p.soldCount} 罐・庫存 ${p.stock}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
           <strong class="num" style="font-family:var(--font-serif);font-size:1.15rem;color:var(--amber);">NT$ ${p.price.toLocaleString()}</strong>
           <button class="btn btn-sm btn-brand" data-rank-buy="${p.id}" ${p.stock <= 0 ? 'disabled' : ''}>${p.stock <= 0 ? '已售完' : '＋ 加入購物車'}</button>
@@ -2329,8 +2353,8 @@ function renderRankTab() {
       <thead><tr><th>排名</th><th>茶品名稱</th><th>產區</th><th>品種</th><th>蜜香評分</th><th>海拔</th><th>累計銷售</th><th>庫存</th><th>售價</th><th>操作</th></tr></thead>
       <tbody>${ranked.map((p, i) => `
         <tr>
-          <td><strong>第 ${i + 1} 名</strong></td><td><strong>${p.name}</strong></td>
-          <td><span class="badge">${p.region}</span></td><td>${p.cultivar}</td>
+          <td><strong>第 ${i + 1} 名</strong></td><td><strong>${escapeHtml(p.name)}</strong></td>
+          <td><span class="badge">${escapeHtml(p.region)}</span></td><td>${escapeHtml(p.cultivar)}</td>
           <td class="num"><strong>${p.score}</strong> 分</td><td class="num">${p.altitude} m</td>
           <td class="num">${p.soldCount} 罐</td><td class="num">${p.stock} 罐</td>
           <td class="num"><strong>NT$ ${p.price.toLocaleString()}</strong></td>
@@ -2415,7 +2439,7 @@ function renderAdminTab() {
     chip.type = 'button';
     chip.className = 'variety-chip';
     chip.title = `${v.note}（點擊快速套用）`;
-    chip.innerHTML = `<span style="width:11px;height:11px;border-radius:50%;background:${v.color};display:inline-block;"></span><strong>${v.name}</strong><span style="color:var(--text-muted);font-size:0.74rem;">(${cnt}款)</span>`;
+    chip.innerHTML = `<span style="width:11px;height:11px;border-radius:50%;background:${escapeHtml(v.color)};display:inline-block;"></span><strong>${escapeHtml(v.name)}</strong><span style="color:var(--text-muted);font-size:0.74rem;">(${cnt}款)</span>`;
     chip.onclick = () => { $('prodNewVariety').value = v.name; toggleInlineVarietyBox(false); showToast(`已套用品種「${v.name}」`); };
     varHost.appendChild(chip);
   });
@@ -2430,8 +2454,8 @@ function renderAdminTab() {
     <thead><tr><th>茶品名稱</th><th>產區</th><th>品種</th><th>規格</th><th>蜜香評分</th><th>海拔</th><th>售價</th><th>庫存</th><th>已售</th><th>管理操作</th></tr></thead>
     <tbody>${prods.map(p => `
       <tr${AppState.editingProdId === p.id ? ' style="background: var(--amber-tint);"' : ''}>
-        <td><strong>${p.name}</strong></td><td><span class="badge">${p.region}</span></td>
-        <td>${p.cultivar}</td><td>${p.spec}</td>
+        <td><strong>${escapeHtml(p.name)}</strong></td><td><span class="badge">${escapeHtml(p.region)}</span></td>
+        <td>${escapeHtml(p.cultivar)}</td><td>${escapeHtml(p.spec)}</td>
         <td class="num">${p.score} 分</td><td class="num">${p.altitude} m</td>
         <td class="num"><strong>NT$ ${p.price.toLocaleString()}</strong></td>
         <td class="num">${p.stock} 罐</td><td class="num">${p.soldCount} 罐</td>
@@ -2485,8 +2509,8 @@ function renderDispatchTab() {
   host.innerHTML = list.map((o, i) => `
     <div class="dispatch-order-card ${o.orderType === 'rush' ? 'rush' : ''} ${i === 0 ? 'next-up' : ''}">
       <div>
-        <div class="ico-inline" style="font-weight:700;font-size:0.88rem;">${i === 0 ? `${iconSvg('play')}下一筆出貨｜` : `#${i + 1} `}${o.orderId}・${o.productName}</div>
-        <div style="font-size:0.77rem;color:var(--text-muted);">主產區：${o.region}・共 ${o.qty} 罐・應收 NT$ ${o.totalPrice.toLocaleString()}</div>
+        <div class="ico-inline" style="font-weight:700;font-size:0.88rem;">${i === 0 ? `${iconSvg('play')}下一筆出貨｜` : `#${i + 1} `}${escapeHtml(o.orderId)}・${escapeHtml(o.productName)}</div>
+        <div style="font-size:0.77rem;color:var(--text-muted);">主產區：${escapeHtml(o.region)}・共 ${o.qty} 罐・應收 NT$ ${o.totalPrice.toLocaleString()}</div>
       </div>
       <div style="text-align:right;flex-shrink:0;">
         <span class="badge ${o.orderType === 'rush' ? 'danger' : (o.orderType === 'cold' ? 'amber' : '')}">${shipLabels[o.orderType] || '一般宅配'}</span>
@@ -2614,8 +2638,8 @@ function renderReportTab() {
   $('histSalesBody').innerHTML = !sales.length
     ? '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:22px;">尚無交易出貨明細紀錄，完成結帳與出貨調度後將自動記帳於此。</td></tr>'
     : sales.map(s => `<tr>
-        <td class="num">${s.timestamp}</td><td class="num">${s.orderId}</td><td><strong>${s.productName}</strong></td>
-        <td><span class="badge">${s.region}</span></td><td class="num">${s.qty}</td>
+        <td class="num">${escapeHtml(s.timestamp)}</td><td class="num">${escapeHtml(s.orderId)}</td><td><strong>${escapeHtml(s.productName)}</strong></td>
+        <td><span class="badge">${escapeHtml(s.region)}</span></td><td class="num">${s.qty}</td>
         <td class="num"><strong>NT$ ${s.totalPrice.toLocaleString()}</strong></td>
         <td>${s.scheduleType}</td><td>${shipBadge[s.orderType] || '<span class="badge">一般</span>'}</td>
       </tr>`).join('');
@@ -2664,7 +2688,7 @@ function bindEvents() {
   };
 
   // 購物車與結帳
-  $('btnClearCart').onclick = () => { AppState.cart = []; renderCartAndCalc(); syncShopCartButtons(); };
+  $('btnClearCart').onclick = () => { AppState.cart = []; resetCartPromo(); renderCartAndCalc(); syncShopCartButtons(); };
   document.querySelectorAll('.ship-opt').forEach(btn => btn.onclick = () => {
     document.querySelectorAll('.ship-opt').forEach(x => x.classList.remove('active'));
     btn.classList.add('active');
@@ -2744,7 +2768,8 @@ function bindEvents() {
     AppState.queue.enqueue(newOrder);
     AppState.heap.insert(newOrder);
     AppState.cart = [];
-    renderCartAndCalc(); syncShopCartButtons(); renderDispatchTab(); closeCartDrawer();
+    resetCartPromo();
+    renderCartAndCalc(); syncShopCartButtons(); renderRankTab(); renderAdminTab(); renderDispatchTab(); renderReportTab(); closeCartDrawer();
     showToast(`訂單「${newOrder.orderId}」（NT$ ${newOrder.totalPrice.toLocaleString()}）已成立並送入出貨調度！`, '查看出貨調度', () => switchTab('tab-dispatch'), 'ok');
   };
 
@@ -2781,9 +2806,10 @@ function bindEvents() {
   $('btnAddProduct').onclick = () => {
     const isEditing = Boolean(AppState.editingProdId);
     const name = $('prodNewName').value.trim();
-    const price = Math.max(50, Number($('prodNewPrice').value) || 0);
+    const rawPrice = Number($('prodNewPrice').value);
     if (!name) return showToast('請輸入茶品名稱', null, null, 'warn');
-    if (price <= 0) return showToast('請輸入有效的銷售單價', null, null, 'warn');
+    if (!Number.isFinite(rawPrice) || rawPrice < 50) return showToast('請輸入有效的銷售單價（至少 NT$ 50）', null, null, 'warn');
+    const price = Math.round(rawPrice);
 
     let cultivar = $('prodNewVariety').value;
     if (cultivar === '__NEW__') {
